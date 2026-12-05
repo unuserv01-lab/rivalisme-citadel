@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Citadel — Enam Ruang</title>
+    <title>Citadel — Tujuh Ruang</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
@@ -157,8 +157,8 @@
       body.mode-malam .mode-toggle .ic-sun { display: none; }
       body.mode-malam .mode-toggle .ic-moon { display: block; }
       /* Gate and interior photos crossfade when the mode swaps them. */
-      .gate-img, .interior-img { transition: opacity .4s ease; }
-      .gate-img.fading, .interior-img.fading { opacity: 0; }
+      .gate-img, .interior-img, .statue-img { transition: opacity .4s ease; }
+      .gate-img.fading, .interior-img.fading, .statue-img.fading { opacity: 0; }
 
       /* The tab: a little rolled scroll with a chevron, hanging at the
          top centre — the only piece of the menu that shows while the
@@ -212,35 +212,38 @@
       }
       .cam-in { animation: camIn .85s cubic-bezier(.22,.7,.3,1) both; }
 
-      /* ---------- Home: the puzzle intro, the ONE gapura, its doors ----------
+      /* ---------- Home: the chandelier intro, the ONE gapura, its doors ----------
          The visit opens INSIDE the home view around Tuan's GAPURA
          TUNGGAL system:
-         1 · PUZZLE INTRO (Tuan, 5 Dec 22:05; refined 22:17) — the
-             cloud descent and the big welcome card are GONE. The
-             real gapura photo is cut into 12 TRUE jigsaw pieces
-             (classic knobs and sockets that interlock, never plain
-             rectangles), each rendered as a small 3D slab with
-             thickness, bevel light and shadow; when the page opens
-             the pieces lie scattered at random over a dark backdrop,
-             and scrolling down flies them home ONE AT A TIME in a
-             shuffled order (never 1-2-3, never row by row) until
-             the photo stands whole again at exactly the gate
-             stage's own cover-fit geometry — the same pixels, so
-             the stage that slides up over it continues it with no
-             jump, no image swap and no seam. Twelve words (mock words for now —
-             RIVALISME, UNIVERSE, GERBANG, KASTIL, WAYANG, ARJUNA,
-             BIMA, EKONOMI, TEKNOLOGI, SENI, ARSIP, PASAR) FLOAT free
-             over the scene with a slow drift; they are NOT pasted on
-             the pieces, and they fade away as the gate completes.
-             Each piece's photo carries siang / malam variants,
-             swapped by the shared toggle like every other photo.
-             There is NO standalone citadel stage (Tuan, 5 Dec
-             18:40): the gate's own backdrop already shows the same
-             citadel, so it must not appear twice.
+         1 · BLENCONG INTRO (Claude's implementation, adopted 5 Dec
+             23:16 at Tuan's word — the earlier Muse-built chandelier
+             intro stacked its light over the scene and read rough
+             where the layers piled up). The page opens in darkness:
+             one great antique hanging lamp (Claude's own lamp photo,
+             [ASSET:image/webp:20f20a4aef4c:stripped-for-reference], transparent ground) hangs
+             from the top of the screen over the gate photo. The
+             darkness is ONE layer — a radial-gradient sheet whose
+             soft hole of light is centred on the lamp and driven by
+             three custom properties (--y, --r, --dark) — so the
+             light is never stacked on top of the scene; the dark
+             itself opens around the lamp. The overlay sits INSIDE
+             the gapura's own stage (reseated 5 Dec 23:31): what
+             stands behind the darkness is not a photo of the gate
+             but the gate scene itself — wrap, doors, selector,
+             chrome. Scrolling down lifts the lamp smoothly up
+             toward the top of the screen while the hole of light
+             grows — --r swells, --dark fades last — until the whole
+             gate stands fully lit, already interactive, with no
+             stage change, no jump and no seam anywhere after it.
+             The lamp's pijar glow breathes, its line of text floats
+             below, and a Lewati button skips the reveal. Day / night
+             follows the header toggle: by night the light pool runs
+             tighter and the dark holds longer, so the lamp's light
+             dominates the reveal; by day the same dark-to-bright
+             reveal plays against the siang scene.
          2 · THE ONE GAPURA — a single, most-magnificent gate serves
              every room (gold-layered towers, gold wayang carvings, the
-             RIVALISME UNIVERSE plaque). Its gate stage slides up over
-             the assembled puzzle exactly like the room gates enter.
+             RIVALISME UNIVERSE plaque).
              ONLY THE DOOR LEAVES CHANGE: bare arrows at the gate
              slide the leaves sideways between the seven room doors
              (Grand Hall's dark oak + lion rings, the Observatory's
@@ -254,122 +257,119 @@
          3 · The same single gapura (with each room's own leaves) is
              also what the seven isolated room sections open with, so
              the header-menu path looks identical.
-         Day / night follows the header toggle everywhere: the puzzle
-         pieces swap to their malam variants (a night grade of the
-         same photo) through the shared .gate-img mechanism. */
+         Day / night follows the header toggle everywhere: the gate
+         scene behind the lamp swaps to its malam variant (a night
+         grade of the same photo) through the shared .gate-img
+         mechanism. */
       .home { background: #0d0805; }
 
-      /* 1 · Puzzle intro — the gapura photo in 12 scattered pieces,
-         assembled by the scroll, handing straight over to the
-         gapura stage (no citadel stage, no video frames, no cloud
-         descent, no welcome card). */
-      .home-flight { position: relative; height: 260vh; background: #060302; }
-      .flight-stage {
-        position: sticky; top: 0; height: 100vh; height: 100svh; height: 100dvh;
-        overflow: hidden; background: #060302;
+      /* 1 · Blencong intro — NO separate stage any more (Tuan, 5 Dec
+         23:31): the lamp overlay lives INSIDE the one gapura's own
+         stage, on top of the real, interactive gate scene (wrap,
+         doors, door selector, chrome). There is no backdrop photo
+         and no hand-over: the gapura is rendered underneath from
+         the first frame, the darkness + lamp cover it, and the
+         scroll lifts the lamp and thins the dark until the gate
+         that was always there stands fully lit — its selector
+         already present, its doors ready to open on the very next
+         scroll. */
+      /* Claude's #blencong, seated in the gate stage: the custom
+         properties live on the wrapper and the home script drives
+         them from the scroll — --r the light's radius, --y its
+         centre (it rides up with the lamp), --dark the darkness
+         sheet's opacity for the final fade. Pointer events stay off
+         the wrapper so the page scroll is never blocked; only the
+         Lewati button takes them. */
+      #blencong {
+        position: absolute; inset: 0; z-index: 5; overflow: hidden;
+        --y: 55%; --r: 90px; --dark: 1;
+        font-family: "Marcellus", Georgia, serif;
+        pointer-events: none;
       }
-      /* The dark hall the pieces lie scattered in: a deep blue-black
-         with a faint warm glow at its heart, so the scattered photo
-         pieces read as objects lying in a dim space. It never moves
-         and never swaps — the siang / malam difference lives in the
-         pieces' own photos. */
-      .puzzle-backdrop {
-        position: absolute; inset: 0; z-index: 1;
-        background:
-          radial-gradient(ellipse 62% 44% at 50% 46%, rgba(238, 200, 135, .10), rgba(238, 200, 135, 0) 70%),
-          radial-gradient(ellipse 120% 90% at 50% 42%, #1c2442 0%, #0d1124 52%, #060302 100%);
+      /* The darkness itself, with the light as a hole in it: ONE
+         radial gradient — a warm ember at the centre, deep brown at
+         .45 of the radius, near-black at .8, full #050301 at the
+         rim. Because the light is the gradient's own centre rather
+         than a layer screened over the photo, it melts into the
+         castle behind it with no edge and no stacking seam — the
+         roughness the stacked veil + wash + glow used to show. */
+      #blencong .gelap {
+        position: absolute; inset: 0; opacity: var(--dark); will-change: opacity;
+        background: radial-gradient(circle at 50% var(--y),
+          rgba(255,150,50,.08) 0, rgba(60,24,4,.5) calc(var(--r) * .45), rgba(5,3,1,.96) calc(var(--r) * .8), #050301 var(--r));
       }
-      /* The board is a full-stage layer; the home script lays each
-         piece out in stage pixels at the gate stage's exact
-         cover-fit box, so at progress 1 the twelve pieces ARE the
-         gate photo, pixel for pixel, and the stage sliding up over
-         them is invisible. The board as a whole fades out during
-         that hand-over (see applyOverlap in the home script). */
-      .puzzle-board {
-        position: absolute; inset: 0; z-index: 2; will-change: opacity;
-        /* The board lends the whole scene its camera: every scattered
-           piece tilts in this perspective, so a piece reads as a
-           solid slab floating in space, never a flat card. */
-        perspective: 1050px; perspective-origin: 50% 42%;
+      /* The lamp, hanging from the very top of the screen: Claude's
+         photograph carries its own transparency, so it composites
+         straight onto the darkness — no blend mode, no black
+         rectangle, nothing stacked. The script lifts the whole
+         gantung smoothly up as the light grows, so the lamp rises
+         out of the top while the castle brightens beneath it. */
+      #blencong .gantung {
+        position: absolute; left: 50%; top: 0; width: min(94vw, 42vh); aspect-ratio: 1 / 2;
+        transform: translate3d(-50%,0,0); will-change: transform, opacity;
       }
-      /* One piece: a TRUE jigsaw piece (Tuan, 5 Dec 22:17 — "jangan
-         kotak-kotak, buat persis bentuk puzzle"). The piece element
-         is LARGER than its grid cell: a margin on every side leaves
-         room for the classic knob (tab) that juts into the neighbour
-         and the matching socket (blank) cut into its own body. The
-         home script generates one interlocking clip-path per piece
-         (complementary curves on shared edges, generated from the
-         same seeded values, so the twelve silhouettes partition the
-         photo exactly) and applies it to every layer of the piece —
-         at progress 1 the pieces tile the photo with no overlap, no
-         gap and no seam. Inside, the piece is a little 3D model:
-         .pz-side is a darkened twin of the same silhouette, offset
-         down-right behind the face — the slab's thickness; .pz-top
-         is the photographed face; .pz-bevel lays a light/shade
-         gradient over the face so its top edge catches light and
-         its bottom edge falls into shade; and the script drives a
-         clip-shaped drop-shadow under the whole piece. Scattered,
-         the piece flies with rotateX / rotateY tilt on top of its
-         flat rotation; every 3D cue (side offset, bevel, shadow,
-         tilt) is scaled by the piece's remaining flight, so the
-         moment it locks home it is pure photo again. Pieces stay
-         invisible until the rooms script marks the body ready, so
-         they never flash as an unlaid-out pile. */
-      .pz-piece {
-        position: absolute; opacity: 0;
-        will-change: transform;
-        transform-style: preserve-3d;
+      #blencong .gantung img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      /* The pijar: the lamp's breathing glow, screened inside the
+         lamp's own group exactly as Claude has it, pulsing on its
+         1.7s alternate cycle. */
+      #blencong .pijar {
+        position: absolute; left: -15%; right: -15%; top: 28%; height: 55%; mix-blend-mode: screen;
+        background: radial-gradient(closest-side, rgba(255,160,50,.34), rgba(255,130,30,0));
+        animation: pijar 1.7s ease-in-out infinite alternate;
       }
-      body.ready .pz-piece { opacity: 1; }
-      .pz-3d { position: absolute; inset: 0; transform-style: preserve-3d; will-change: filter; }
-      .pz-side, .pz-top, .pz-bevel { position: absolute; inset: 0; }
-      .pz-side { will-change: transform, opacity; }
-      .pz-side img { filter: brightness(.34) saturate(.72) contrast(1.05); }
-      .pz-piece img { position: absolute; display: block; }
-      .pz-bevel {
-        pointer-events: none; will-change: opacity;
-        background: linear-gradient(155deg,
-          rgba(255, 244, 205, .34) 0%, rgba(255, 244, 205, .07) 30%,
-          rgba(0, 0, 0, 0) 52%, rgba(6, 3, 0, .16) 76%, rgba(6, 3, 0, .46) 100%);
+      @keyframes pijar { from { opacity: .6; } 40% { opacity: 1; } 70% { opacity: .75; } to { opacity: .95; } }
+      /* The floating line and its invitation — Tuan's own motto
+         (placement correction, 6 Dec 01:45): his two lines and his
+         "—R" signature live HERE, on the lamp intro screen, in
+         place of the old line "Setiap lakon dimulai dari satu
+         cahaya." The first line stands in the display face, the
+         second answers it smaller, italic and gold-dim, and the
+         signature sits small and gold beneath.
+         SIZE CORRECTION (Tuan, 6 Dec 01:48): at the first sizing
+         the motto ran too large on his phone — the first line
+         wrapped to two lines and its top covered the hanging
+         lamp's lower finial. At his word ALL of the motto text
+         (both lines + the "—R") is now deliberately SMALL — small
+         is fine as long as it stays readable — with tighter gaps
+         and the block seated lower, so the whole block sits BELOW
+         the lamp and the lamp hangs fully visible, uncovered.
+         The first line now fits on ONE line at phone width. The
+         "GULIR UNTUK MENYALAKAN" hint keeps its size, unchanged. */
+      #blencong .teks {
+        position: absolute; left: 24px; right: 24px;
+        bottom: max(40px, calc(env(safe-area-inset-bottom) + 34px));
+        text-align: center; margin: 0; will-change: opacity;
       }
-      /* The no-JS fallback: the whole photo, plain. */
-      .pz-fallback { display: none; }
-      /* The twelve words FLOAT free over the scene (Tuan, 5 Dec
-         22:05): each drifts slowly on its own loop — translate a
-         few pixels, tilt a degree or two — and none of them is
-         attached to a piece. The layer fades out as the gate
-         completes, so the finished photo stands clean. */
-      .pz-words { position: absolute; inset: 0; z-index: 3; pointer-events: none; will-change: opacity; }
-      .pz-word {
-        position: absolute;
-        font-family: "Marcellus", serif; letter-spacing: .3em; text-transform: uppercase;
-        color: var(--gold); white-space: nowrap;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 26px rgba(0, 0, 0, .6);
-        animation: pzDrift var(--d, 7s) ease-in-out infinite alternate;
+      #blencong .kalimat { display: block; }
+      #blencong .kalimat-line {
+        display: block;
+        text-shadow: 0 2px 12px #000, 0 1px 6px rgba(0,0,0,.9);
       }
-      @keyframes pzDrift {
-        from { transform: translate(0, 0) rotate(var(--r0, -1.5deg)); }
-        to { transform: translate(var(--dx, 9px), var(--dy, -11px)) rotate(var(--r1, 1.5deg)); }
+      #blencong .kalimat-line-1 {
+        color: #f0d9a6; font-size: clamp(.92rem, 3.8vw, 1.12rem);
+        line-height: 1.3; letter-spacing: .02em;
       }
-      .flight-hint {
-        position: absolute; left: 50%; transform: translateX(-50%); z-index: 6;
-        bottom: max(1.5rem, env(safe-area-inset-bottom));
-        display: flex; flex-direction: column; align-items: center; gap: .15rem;
-        font-size: .92rem; letter-spacing: .06em; color: #eaf1fd; margin: 0;
-        padding: .55rem 1.15rem .65rem; white-space: nowrap;
-        background: rgba(9, 20, 42, .45);
-        -webkit-backdrop-filter: blur(8px);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px;
-        text-shadow: 0 1px 8px rgba(0,0,0,.5);
-        will-change: opacity;
+      #blencong .kalimat-line-2 {
+        margin-top: .45rem;
+        font-family: "Spectral", Georgia, serif; font-style: italic; font-weight: 400;
+        color: var(--gold-dim); font-size: clamp(.82rem, 3.3vw, .98rem);
+        line-height: 1.4; letter-spacing: .01em;
       }
-      .flight-hint .chev { font-size: 1.15rem; line-height: 1; animation: bob 1.8s ease-in-out infinite; }
-      @media (max-width: 760px) {
-        /* The floating words shrink a touch on phones so the long
-           ones (TEKNOLOGI, RIVALISME) keep clear of the screen edges
-           at their scattered spots. */
-        .pz-word { letter-spacing: .22em; }
+      #blencong .kalimat-sign {
+        display: block; margin-top: .5rem;
+        color: var(--gold); font-size: .8rem; line-height: 1.2;
+        letter-spacing: .18em;
+        text-shadow: 0 1px 10px rgba(0,0,0,.9), 0 0 18px rgba(238,200,135,.25);
+      }
+      #blencong .ajakan {
+        display: block; margin-top: .55rem; color: #b99a62; font-size: .75rem;
+        letter-spacing: .24em; text-transform: uppercase;
+      }
+      #blencong .lewati {
+        position: absolute; right: 14px; bottom: max(14px, env(safe-area-inset-bottom));
+        background: rgba(5,3,1,.7); border: 1px solid rgba(240,217,166,.3); border-radius: 999px;
+        color: #c9ad76; font: inherit; font-size: .85rem; padding: .5rem 1.1rem; cursor: pointer;
+        pointer-events: auto; will-change: opacity;
       }
 
       /* 2 · The one gapura — a true room-style gate. Its stage / wrap /
@@ -383,46 +383,30 @@
       }
       body.mode-malam .mg-night { opacity: 1; }
 
-      /* Seam repair (Tuan, 5 Dec 17:30): the main gate track is
-         pulled up by exactly one stage height, so as the flight
-         nears its last frame the gate stage slides up OVER the
-         still-pinned flight stage and takes the screen in one
-         continuous cover — the flight's final frame is never
-         chopped in half by a hard horizontal line with the next
-         section showing as a clipped strip beneath it. The gate
-         stage sticks at the exact scroll position where the flight
-         ends, so its own scroll timing is unchanged. Two gradient
-         veils soften both of the gate's edges: the bottom veil
-         shades the courtyard photo into the exact near-black the
-         Halaman Dalam section starts with, so the gate dissolving
-         into the gate court has no cut line; the top veil masked
-         the rising edge — since the INTRO FIX (5 Dec 21:34) the
-         wrap is counter-translated to pixel-lock the two gate
-         photos during the cover (see applyOverlap in the home
-         script), and the top veil now fades out with the cover
-         instead of lingering over the towers. */
-      .track.maingate { margin-top: -100vh; margin-top: -100svh; margin-top: -100dvh; }
-      /* The home gapura's track runs longer than a room's: it holds a
-         selection dwell first (the leaves slide between doors while
-         the gate stands closed), then the same opening, then the
-         inside dwell. INTRO FIX (5 Dec 21:34): the track was 470vh —
-         on Tuan's phone the swing did not visibly move until ~52vh
-         of scroll past the gate's arrival and needed ~111vh more to
-         finish, so a full 14-second scroll video ended with the
-         doors still shut. 370vh plus the retimed mgApply timeline
-         (swing complete at p=0.30) makes the leaves move almost as
-         soon as the choosing dwell ends. */
-      .track.maingate { height: 370vh; }
-      /* The gate stage must paint over the flight stage's own
-         floating chrome (its hint pill carries a z-index) while it
-         slides across it; the header (z-50) and the transition
-         overlays (z-90+) still stay above it. */
-      .track.maingate .stage { z-index: 7; }
+      /* The home gapura's ONE track carries its journeys in a
+         single scroll: the first 160vh of travel is the lamp reveal
+         (the blencong overlay inside the stage), the next 270vh is
+         the gate's own journey exactly as before (selection dwell,
+         swing complete at gate-p 0.30, camera pass, inside dwell —
+         see mgApply in the home script, which receives the
+         remapped gate progress). 530vh total = 100vh stage + 160vh
+         reveal scroll + 270vh gate scroll.
+         MANIFESTO FLOAT (Tuan, 6 Dec 02:04): while Pintu Utama is
+         the chosen door the track carries a THIRD journey — the
+         .with-mf length below adds 620vh of scroll in which the
+         manifesto column floats up inside the gate and dissolves
+         at the statue's feet (see .mf-layer). The class (and the
+         length) exists only for that door; every other door keeps
+         the 530vh track. The segments are measured in pixels by
+         segLens() in the home script.
+         The bottom veil shades the courtyard photo into the exact
+         near-black the section after the track starts with, so the
+         gate dissolving into it has no cut line. (The old -100dvh
+         slide-over overlap and its top veil are gone with the
+         flight stage: there is nothing left to hand over to.) */
+      .track.maingate { height: 530vh; }
+      .track.maingate.with-mf { height: 1150vh; }
       .seam-veil { position: absolute; left: 0; right: 0; pointer-events: none; }
-      .seam-veil-top {
-        top: 0; height: 20vh; height: 20dvh;
-        background: linear-gradient(180deg, rgba(6, 3, 2, .96), rgba(6, 3, 2, 0));
-      }
       .seam-veil-bottom {
         bottom: 0; height: 16vh; height: 16dvh;
         background: linear-gradient(0deg, #0d0805 14%, rgba(13, 8, 5, 0));
@@ -477,34 +461,130 @@
          duplicate and never renders. */
       .track.maingate .meter .m-label { display: none; }
 
-      /* Past the gapura: a short hall that names where the visitor has
-         arrived and offers the way back to the gate to slide to
-         another door. */
-      .home-after {
-        text-align: center; color: var(--stage-ink);
-        padding: clamp(3.4rem, 9vh, 5rem) clamp(1.1rem, 5vw, 3rem) clamp(3.6rem, 10vh, 5.4rem);
-        background: linear-gradient(180deg, #0d0805, #120a04);
+      /* Past the gapura there is NO hall and NO second back button
+         any more (Tuan, 6 Dec 02:23): the old .home-after block sat
+         below the gate carrying a DUPLICATE "← Kembali ke Gapura —
+         Ganti Pintu" button, a large slab of empty dark padding,
+         and it pushed the footer half off the bottom of the screen.
+         The ONE back button is .mf-back, inside the gate itself;
+         after the gate the page goes straight to the footer. */
+
+      /* ---------- Manifesto float — Pintu Utama's writing, INSIDE the gate ----------
+         (Tuan, 6 Dec 02:04): the manifesto no longer sits in a
+         static section below the gate. It lives in a layer INSIDE
+         the main gate's stage, floating over the statue: as the
+         visitor keeps scrolling (the track's third segment), the
+         column of blocks rises through the empty space below
+         Srikandi, and each block dissolves as it reaches her feet
+         on the fountain pedestal — the dissolve line is 0.56 of
+         the stage height, where her feet land in the fitted photo
+         (see applyManifesto in the home script). THE STATUE IS
+         LOCKED for the whole float: the gate progress is already
+         latched at its end, so the wrap and the statue keep their
+         final transform from the first block to the last — only
+         the writing moves. After the last block dissolves, the
+         back button (.mf-back) fades in. His words are verbatim;
+         only the layout is ours. The layer (and the .with-mf
+         track length) exists only while Pintu Utama is chosen. */
+      .mf-layer {
+        position: absolute; inset: 0; z-index: 4; overflow: hidden;
+        pointer-events: none; color: var(--stage-ink); text-align: center;
+        /* PER-LINE DISSOLVE (Tuan, 6 Dec 02:24): the dissolve is a
+           FIXED mask on this stationary layer, not a per-block fade.
+           The mask is fully transparent above Srikandi's feet line
+           (0.56 of the stage height — the top of the fountain where
+           her feet stand, the green line Tuan drew), fades in over
+           the ~2.2rem band just BELOW that line (about one line of
+           text), and is fully opaque below it. So as the column
+           rises, each LINE of text fades away on its own — top line
+           first, then the next — inside that band, and a line is
+           COMPLETELY gone the moment it touches the feet line: no
+           text ever climbs past the line onto the statue. The
+           back button sits at bottom 11%, deep in the opaque zone,
+           so the mask never touches it. */
+        -webkit-mask-image: linear-gradient(180deg,
+          rgba(0,0,0,0) 0, rgba(0,0,0,0) 56%,
+          #000 calc(56% + 2.2rem), #000 100%);
+        mask-image: linear-gradient(180deg,
+          rgba(0,0,0,0) 0, rgba(0,0,0,0) 56%,
+          #000 calc(56% + 2.2rem), #000 100%);
       }
-      .home-after .eyebrow {
-        letter-spacing: .26em; text-transform: uppercase; font-size: .74rem;
-        color: var(--gold); margin: 0 0 .6rem;
+      .mf-col {
+        position: absolute; left: 50%; top: 0;
+        width: min(88vw, 40rem);
+        transform: translate(-50%, 110vh);
+        will-change: transform;
       }
-      .home-after h2 {
-        font-size: clamp(1.9rem, 5.4vw, 3rem); line-height: 1.1; margin: 0 0 .7rem;
+      .mf-layer .mf-block {
+        max-width: 40rem; margin: 0 auto 11vh; will-change: opacity;
+        text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 2px 24px rgba(0,0,0,.55);
       }
-      .home-after .lead {
-        font-weight: 300; font-size: clamp(.98rem, 2.4vw, 1.14rem); color: #efe3cb;
-        margin: 0 auto 1.6rem; max-width: 40rem;
-      }
-      .home-after .lead strong { font-weight: 600; color: #fff6e3; }
-      .after-btn {
+      .mf-layer .mf-block:last-child { margin-bottom: 0; }
+      .mf-layer .mf-block a { pointer-events: auto; }
+      .mf-back {
+        position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%);
         display: inline-flex; align-items: center; gap: .55rem;
         font-family: "Marcellus", serif; font-size: .9rem; letter-spacing: .05em;
-        color: var(--gold); background: rgba(16, 9, 3, .66);
+        color: var(--gold); background: rgba(16, 9, 3, .72);
         border: 1px solid var(--chrome-line); border-radius: 999px;
         padding: .6rem 1.25rem; min-height: 2.7rem; cursor: pointer;
+        opacity: 0; pointer-events: none; white-space: nowrap;
+        text-shadow: 0 1px 6px rgba(0,0,0,.6);
       }
-      .after-btn:hover { border-color: var(--gold); color: #ffe9b0; }
+      .mf-back:hover { border-color: var(--gold); color: #ffe9b0; }
+      .mf-eyebrow {
+        letter-spacing: .26em; text-transform: uppercase; font-size: .74rem;
+        color: var(--gold); margin: 0 0 1.5rem;
+      }
+      .mf-logo { margin: 0 0 1.5rem; }
+      .mf-logo-svg {
+        width: clamp(84px, 24vw, 118px); height: auto; display: inline-block;
+        filter: drop-shadow(0 4px 18px rgba(238, 200, 135, .28));
+      }
+      .mf-name {
+        font-size: clamp(2.5rem, 9.5vw, 3.7rem); line-height: 1.05;
+        color: #fff6e0; margin: 0 0 .45rem;
+      }
+      .mf-tagline {
+        font-style: italic; font-size: clamp(1.02rem, 3vw, 1.2rem);
+        color: var(--gold-dim); margin: 0;
+      }
+      .mf-quote {
+        font-family: "Marcellus", serif; font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+        line-height: 1.3; color: #fff6e0; margin: 0 0 1.1rem;
+      }
+      .mf-block p {
+        font-weight: 300; font-size: clamp(1rem, 2.6vw, 1.12rem); line-height: 1.75;
+        color: #efe3cb; margin: 0 0 1.05rem;
+      }
+      .mf-block p:last-child { margin-bottom: 0; }
+      .mf-h {
+        font-family: "Marcellus", serif; font-weight: 400;
+        font-size: clamp(1.32rem, 4.8vw, 1.72rem); line-height: 1.2;
+        color: #fff6e0; margin: 0 0 1.05rem;
+      }
+      .mf-traits { list-style: none; margin: 0; padding: 0; }
+      .mf-traits li {
+        font-weight: 300; font-size: clamp(1rem, 2.6vw, 1.12rem); line-height: 1.55;
+        color: #efe3cb; padding: .6rem .2rem;
+        border-top: 1px solid rgba(238, 200, 135, .22);
+      }
+      .mf-traits li:last-child { border-bottom: 1px solid rgba(238, 200, 135, .22); }
+      .mf-block a {
+        color: var(--gold); text-decoration: none;
+        border-bottom: 1px solid rgba(238, 200, 135, .45);
+      }
+      .mf-block a:hover { color: #ffe9b0; border-bottom-color: var(--gold); }
+      .mf-end-name {
+        font-family: "Marcellus", serif; font-size: 1.55rem; line-height: 1.2;
+        color: #fff6e0; margin: 0 0 .3rem;
+      }
+      .mf-block .mf-copy { color: #d9c69c; margin: 0 0 1rem; }
+      .mf-block .mf-links { margin: 0 0 1.15rem; }
+      .mf-block .mf-motto {
+        font-size: .68rem; letter-spacing: .22em; line-height: 1.9;
+        text-transform: uppercase; color: var(--gold-dim); margin: 0;
+      }
       /* ---------- Gate sequence (per room) ---------- */
       .track { position: relative; height: 340vh; background: #0d0805; }
       .stage {
@@ -519,6 +599,34 @@
       }
       .layer { position: absolute; inset: 0; }
       .layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      /* LATAR SENDIRI UNTUK ZONA X (Tuan, 6 Des 01:03): the areas
+         around the statue photo — left of her, right of her, and
+         everything below her (his three red X marks) — used to show
+         the blurred brown blow-up of the statue photo itself,
+         because the interior layer WAS that photo, blurred and
+         cover-fitted. At his word the interior layer now carries
+         its OWN background instead: one solid colour, much darker
+         than the old blur (a warm near-black by day, a deeper
+         blue-black by night), and the blurred backdrop photo is
+         never displayed. The statue photo's feathered edges now
+         melt into this darkness on every side, in all eight doors.
+         SIANG SEAM FIX (Tuan, 6 Des 01:15): by day the photo's edge
+         still read as a pasted rectangle — the old feather stopped
+         at alpha ≈40/255 AT the border (a hard step), and the flat
+         surround was darker and cooler than the photos' own edge
+         band (measured ≈ rgb(43,32,18) across all eight photos).
+         Two day-only changes, night untouched: (1) the day
+         background below is that measured edge tone, darkened —
+         sampled FROM the photos, not against them; (2) by day the
+         statue <img> swaps to a -fd variant whose feather runs to
+         alpha 0 at the border over a deeper band, with the fringe
+         RGB darkened toward this same tone (see the mode-swap
+         script: statue imgs carry data-siang / data-malam like the
+         gate photos). By night the original -f asset and the
+         blue-black below are exactly as before. */
+      .layer.interior { background: #161009; }
+      body.mode-malam .layer.interior { background: #030409; }
+      .layer .interior-img { display: none; }
       /* The doorway is BAKED into the gate photo as real alpha (the
          gerbang-*-h.webp variants): the interior layer sits UNDER the
          gate layer and shows through the transparent opening. There is
@@ -543,6 +651,13 @@
       }
       .glow {
         position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        /* SIANG: the warm pool under the fountain runs softer by
+           day (it was the brown gradient washing the surround
+           below the photo — Tuan's X marks, 6 Des 01:15). Night
+           keeps the original strength via the override below. */
+        background: radial-gradient(ellipse 46% 34% at 50% 88%, rgba(255,176,84,.34), rgba(255,176,84,0) 70%);
+      }
+      body.mode-malam .glow {
         background: radial-gradient(ellipse 46% 34% at 50% 88%, rgba(255,176,84,.5), rgba(255,176,84,0) 70%);
       }
       /* Inventor's Wing: the projector's cyan light + terminal scanlines */
@@ -552,6 +667,45 @@
       .scan {
         position: absolute; inset: 0; opacity: 0; pointer-events: none;
         background: repeating-linear-gradient(0deg, rgba(103,232,249,.055) 0 1px, rgba(103,232,249,0) 1px 4px);
+      }
+      /* The room's iconic statue (Tuan, 5 Dec): each room's approved
+         marble dewi standing on her golden fountain, replacing the
+         random figure baked into the interior photo. The feather is
+         BAKED into the asset's alpha channel — at runtime this is a
+         plain texture with no mask, so the compositor scales it for
+         free, exactly like the baked doorway (a runtime mask here
+         would re-enter the repaint path this scene avoids). The
+         wrapper fills the interior layer and receives the SAME
+         push-in transform as the interior photo in applyRoom, so the
+         statue rides the camera pass glued into the room's space.
+         SIZING (fix, 6 Dec): the photo is NOT centred on the focal
+         point at a fixed layer size any more. At 84% of the layer
+         the wrap's pass zoom (≈3.6×) cropped it to a skirt-and-legs
+         slice in every state past the doors — Tuan's phone showed
+         only the statue's lower half, head cut off, in all eight
+         doors. Instead, layout solves the photo's layer size and
+         centre BACKWARD from the end of the pass (see fitStatue):
+         when the camera has fully entered, the WHOLE photo —
+         crown, figure, feet and golden fountain — stands inside a
+         fixed on-screen frame, below the header controls and clear
+         of the floating text block, and because it rides the same
+         transforms it stays whole through the open doorway on the
+         way in. The wrapper's transform-origin is the photo's own
+         centre (set by the same fit), so the push-in grows it in
+         place. It sits above the interior photo but under the
+         shade, door-shadow and glow, so at rest it dims with the
+         room, and the floating text (a later sibling with its own
+         scrim) is never covered. The CSS size below is only the
+         pre-layout fallback; JS sets exact pixels at layout. */
+      .statue {
+        position: absolute; inset: 0; pointer-events: none;
+        will-change: transform;
+      }
+      .layer .statue img {
+        position: absolute; left: 50%; top: 45%;
+        width: auto; height: 44%;
+        object-fit: contain;
+        transform: translate(-50%, -50%);
       }
       /* A door leaf is a real 3D slab, not a flat card: the .door carries
          the hinge rotation with preserve-3d; inside it, .door-face is the
@@ -704,6 +858,12 @@
         text-shadow: 0 1px 12px rgba(0,0,0,.85);
       }
       .float-text .lead strong { font-weight: 600; color: #fff6e3; }
+      /* The main gate's welcome card carries its ORIGINAL greeting
+         again (restored 6 Dec 01:45): Tuan's motto was moved off
+         this card to the lamp intro screen, where it belongs — see
+         #blencong .kalimat above. This card is back to the plain
+         .lead greeting under the "Rivalisme Universe" title,
+         exactly as it read before the motto edit. */
       .term-line {
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         font-size: .78rem; letter-spacing: .04em; color: #a5f3fc;
@@ -861,22 +1021,31 @@
         text-align: center; padding: 2.2rem 1.2rem 2.6rem;
         border-top: 1px solid var(--line);
       }
-      .site-footer .f-brand {
-        font-family: "Marcellus", serif; letter-spacing: .22em; text-transform: uppercase;
-        font-size: .8rem; color: var(--accent); margin: 0 0 .5rem;
-      }
       .site-footer p { margin: 0 auto; max-width: 36rem; font-size: .95rem; }
+      .site-footer a {
+        color: var(--accent); text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .site-footer a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+      .site-footer .f-contact { margin-bottom: 1.7rem; }
+      .site-footer .f-name {
+        font-family: "Marcellus", serif; font-size: 1.55rem; line-height: 1.2;
+        color: var(--ink); margin-bottom: .3rem;
+      }
+      .site-footer .f-copy { margin-bottom: 1rem; }
+      .site-footer .f-links { margin-bottom: 1.15rem; }
+      .site-footer .f-motto {
+        font-size: .68rem; letter-spacing: .22em; line-height: 1.9;
+        text-transform: uppercase;
+      }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .hint .chev, .flight-hint .chev { animation: none; }
-        /* No puzzle flight: the gate stands assembled as one screen,
-           and the floating words hold still. */
-        .pz-word { animation: none; }
-        .home-flight { height: auto; }
-        /* No slide-over either: the gate follows the poster plainly. */
-        .track.maingate { margin-top: 0; }
-        .flight-stage { position: relative; }
+        .hint .chev { animation: none; }
+        #blencong .pijar { animation: none; }
+        /* No blencong reveal: the gate stands fully lit from the
+           start, the lamp already lifted away (the home script
+           applies the lamp at its end state). */
         .sky-night { transition: none; }
         body.rv-armed .reveal { transform: none; transition: none; }
         .cam-in { animation: none; }
@@ -888,17 +1057,17 @@
     <noscript>
       <style>
         .track { height: auto; }
-        .track.maingate { margin-top: 0; }
         .stage { position: relative; }
-        .home-flight { height: auto; }
-        .flight-stage { position: relative; }
-        /* No script, no puzzle: the whole gate photo stands plainly. */
-        .pz-piece, .pz-words, .puzzle-board { display: none; }
-        .pz-fallback {
-          display: block; position: absolute; inset: 0;
-          width: 100%; height: 100%; object-fit: cover;
-        }
+        /* No script, no blencong: the gate stands plainly, fully
+           lit — the lamp and its darkness hide. */
+        #blencong { display: none; }
         .meter, .hint, .door, .room-end, .cam-fx { display: none; }
+        /* No script, no float: the manifesto column stands still
+           in the gate, readable as plain text, and no back button
+           is offered (it only earns its place after the float). */
+        .mf-layer { position: relative; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+        .mf-col { position: relative; left: auto; width: auto; transform: none; padding: 4rem 1.2rem; }
+        .mf-back { display: none; }
         .float-text { opacity: 1; }
         .gate-menu { position: absolute; }
         .menu-sheet { visibility: visible; position: absolute; }
@@ -952,87 +1121,43 @@
 
     <div class="cam-fx" id="camFx" aria-hidden="true"></div>
 
-    <!-- Home: the puzzle intro and the ONE gapura. The visit opens
-         on the gapura photo broken into twelve scattered pieces;
-         scrolling flies them together into the whole gate — no
-         standalone citadel stage; the assembled photo hands straight
-         over to the single great gapura, whose own backdrop shows
-         the citadel. Its door leaves slide between the seven room
-         doors; once one is chosen, the visitor just keeps scrolling
-         and the leaves open into that room. The rooms stay isolated
-         exactly as before: this whole journey lives inside the home
-         view. -->
+    <!-- Home: the ONE gapura, with the blencong lamp intro laid
+         OVER it — not in front of a copy of it (Tuan, 5 Dec 23:31).
+         The gapura below is the real, interactive scene from the
+         first frame: its doors, its door selector, its chrome. The
+         lamp overlay inside its stage covers it with ONE sheet of
+         darkness; scrolling lifts the lamp and thins the dark until
+         the gate that was always there stands fully lit — selector
+         already present, doors ready to open on the next scroll.
+         No backdrop photo, no second stage, no hand-over. Its door
+         leaves slide between the seven room doors; once one is
+         chosen, the visitor just keeps scrolling and the leaves
+         open into that room. The rooms stay isolated exactly as
+         before: this whole journey lives inside the home view. -->
     <section class="home" id="beranda" aria-label="Rivalisme Citadel — beranda">
 
-      <!-- 1 · Puzzle intro (Tuan, 5 Dec 22:05): the real gapura photo
-           cut into 12 true jigsaw pieces (interlocking knobs and
-           sockets, each a small 3D slab). The page opens with the
-           pieces scattered at random over a dark backdrop; scrolling
-           down flies every piece to its true place until the photo
-           stands whole at the exact cover-fit geometry of the gate
-           stage below, which then slides up over it: same pixels,
-           no jump, no image swap, no seam. Twelve words float free
-           over the scene — drifting, never pasted on a piece — and
-           fade as the gate completes. The cloud descent and the big
-           welcome card are gone; these floating words are the
-           greeting now. Every piece swaps siang / malam through the
-           shared .gate-img mechanism. -->
-      <div class="home-flight" id="homeFlight">
-        <div class="flight-stage">
-          <div class="puzzle-backdrop" aria-hidden="true"></div>
-          <img class="pz-fallback gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="Gapura utama Rivalisme Universe — menara emas berukir wayang dengan plakat RIVALISME UNIVERSE" />
-          <div class="puzzle-board" id="puzzleBoard">
-            <!-- Each piece is a small 3D slab: a darkened side layer
-                 (its thickness), the photographed top face, and a
-                 bevel light layer — all three clipped by the script
-                 to the SAME true jigsaw silhouette (knobs and sockets
-                 that lock into the neighbours). -->
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-            <div class="pz-piece"><div class="pz-3d"><div class="pz-side" aria-hidden="true"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-top"><img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" /></div><div class="pz-bevel" aria-hidden="true"></div></div></div>
-          </div>
-          <!-- The twelve floating words (mock words — Tuan will
-               replace them with his own): they drift freely over the
-               scattered pieces and are NOT attached to any piece. -->
-          <div class="pz-words" id="puzzleWords" aria-hidden="true">
-            <span class="pz-word" style="left:6%;top:11%;font-size:1.28rem;--d:8.5s;--dx:10px;--dy:-12px;--r0:-2deg;--r1:1.6deg">Rivalisme</span>
-            <span class="pz-word" style="right:7%;top:15%;font-size:1.28rem;--d:9.5s;--dx:-11px;--dy:9px;--r0:1.8deg;--r1:-1.4deg">Universe</span>
-            <span class="pz-word" style="left:4%;top:29%;font-size:1rem;--d:7s;--dx:8px;--dy:10px;--r0:1.2deg;--r1:-2deg">Gerbang</span>
-            <span class="pz-word" style="right:5%;top:33%;font-size:1rem;--d:7.8s;--dx:-9px;--dy:-10px;--r0:-1.6deg;--r1:1.2deg">Kastil</span>
-            <span class="pz-word" style="left:8%;top:46%;font-size:1.06rem;--d:8.2s;--dx:11px;--dy:-8px;--r0:-1.2deg;--r1:2deg">Wayang</span>
-            <span class="pz-word" style="right:9%;top:50%;font-size:1.06rem;--d:7.4s;--dx:-10px;--dy:11px;--r0:2deg;--r1:-1.6deg">Arjuna</span>
-            <span class="pz-word" style="left:5%;top:61%;font-size:1rem;--d:6.8s;--dx:9px;--dy:9px;--r0:1.5deg;--r1:-1.2deg">Bima</span>
-            <span class="pz-word" style="right:6%;top:65%;font-size:1rem;--d:8.8s;--dx:-8px;--dy:-11px;--r0:-2deg;--r1:1.5deg">Ekonomi</span>
-            <span class="pz-word" style="left:9%;top:75%;font-size:.98rem;--d:7.6s;--dx:10px;--dy:-9px;--r0:-1.4deg;--r1:1.8deg">Teknologi</span>
-            <span class="pz-word" style="right:11%;top:79%;font-size:1.02rem;--d:6.6s;--dx:-11px;--dy:8px;--r0:1.6deg;--r1:-2deg">Seni</span>
-            <span class="pz-word" style="left:13%;top:86%;font-size:.98rem;--d:8s;--dx:8px;--dy:-10px;--r0:2deg;--r1:-1.3deg">Arsip</span>
-            <span class="pz-word" style="right:14%;top:89%;font-size:.98rem;--d:7.2s;--dx:-9px;--dy:-8px;--r0:-1.8deg;--r1:1.4deg">Pasar</span>
-          </div>
-          <p class="flight-hint" id="flightHint">
-            <span id="flightHintText">Gulir ke bawah — potongan gapura menyusun dirinya</span>
-            <span class="chev" aria-hidden="true">⌄</span>
-          </p>
-        </div>
-      </div>
-
-      <!-- 2 · The ONE gapura: the same gate for every room. Only its
+      <!-- The ONE gapura: the same gate for every room. Only its
            door leaves change — the bare arrows at its sides slide them
            between Pintu Utama and the seven room doors — and once a
-           door is chosen, scrolling on opens it into that room. -->
-      <div class="track maingate" id="mainGate" aria-label="Gapura Utama Rivalisme Universe">
+           door is chosen, scrolling on opens it into that room. The
+           blencong overlay sits last inside the stage, over
+           everything, so the whole scene — gate, doors, selector,
+           chrome — is what the lamp's light reveals. -->
+      <div class="track maingate with-mf" id="mainGate" aria-label="Gapura Utama Rivalisme Universe">
         <div class="stage">
           <div class="wrap">
             <div class="layer interior" aria-hidden="true">
-              <img class="interior-img mg-interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="interior-img mg-interior-img" src="[ASSET:image/webp:6365667e0588:stripped-for-reference]" data-siang="[ASSET:image/webp:6365667e0588:stripped-for-reference]" data-malam="[ASSET:image/webp:b3deb93c0e96:stripped-for-reference]" alt="" />
+              <!-- FOTO LAMA DIHAPUS (Tuan, 6 Des 00:45): the old
+                   courtyard photo behind this gate is GONE, for every
+                   door. The interior layer now carries its OWN solid
+                   dark background (Tuan, 6 Des 01:03 — the blurred
+                   backdrop photo is no longer displayed anywhere),
+                   and the ONE statue of the scene is the sharp
+                   feathered photo in the .statue layer below, fitted
+                   to the box Tuan drew (see mgFitStatue). Exactly
+                   one dewi per door, no old statue anywhere. -->
+              <div class="statue"><img class="statue-img mg-statue-img" src="[ASSET:image/webp:dd2de652b491:stripped-for-reference]" data-siang="[ASSET:image/webp:dd2de652b491:stripped-for-reference]" data-malam="[ASSET:image/webp:5925a54ff81a:stripped-for-reference]" alt="" /></div>
               <div class="interior-shade"></div>
               <div class="door-shadow"></div>
               <div class="glow"></div>
@@ -1040,48 +1165,37 @@
               <div class="mg-night"></div>
             </div>
             <div class="door-backing" aria-hidden="true">
-              <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-backing-img gate-img" src="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-siang="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-malam="[ASSET:image/webp:688b5d942f93:stripped-for-reference]" alt="" />
               <div class="backing-shade"></div>
             </div>
             <div class="layer gate-layer" aria-hidden="true">
-              <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
             </div>
             <div class="door door-left" aria-hidden="true">
               <div class="door-face">
-                <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
-                <img class="door-img door-img-alt" src="[ASSET:image/webp:stripped-for-reference]" alt="" style="visibility:hidden" />
+                <img class="door-img gate-img" src="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-siang="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-malam="[ASSET:image/webp:688b5d942f93:stripped-for-reference]" alt="" />
+                <img class="door-img door-img-alt" src="[ASSET:image/webp:93ead0225385:stripped-for-reference]" alt="" style="visibility:hidden" />
                 <div class="edge-shade"></div>
               </div>
               <div class="door-edge"></div>
             </div>
             <div class="door door-right" aria-hidden="true">
               <div class="door-face">
-                <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
-                <img class="door-img door-img-alt" src="[ASSET:image/webp:stripped-for-reference]" alt="" style="visibility:hidden" />
+                <img class="door-img gate-img" src="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-siang="[ASSET:image/webp:93ead0225385:stripped-for-reference]" data-malam="[ASSET:image/webp:688b5d942f93:stripped-for-reference]" alt="" />
+                <img class="door-img door-img-alt" src="[ASSET:image/webp:93ead0225385:stripped-for-reference]" alt="" style="visibility:hidden" />
                 <div class="edge-shade"></div>
               </div>
               <div class="door-edge"></div>
             </div>
           </div>
-          <div class="seam-veil seam-veil-top" aria-hidden="true"></div>
           <div class="seam-veil seam-veil-bottom" aria-hidden="true"></div>
           <div class="float-text">
-            <p class="eyebrow">Gapura Tunggal · Ambang Masuk</p>
             <h2>Rivalisme Universe</h2>
-            <p class="lead">
-              Inilah <strong>gapura utama Citadel</strong> — menara emas berlapis, ukiran
-              wayang emas, dan plakat <strong>RIVALISME UNIVERSE</strong>. Satu gapura ini
-              melayani semua ruangan: <strong>geser daun pintunya</strong> untuk memilih
-              pintu — ketuk nama ruangan atau panahnya — lalu <strong>terus gulir</strong>:
-              kedua daunnya berayun membuka, kamera masuk bersamamu, dan isi ruangan itu
-              menanti di dalam.
-            </p>
-            <p class="float-foot">Gapuranya selalu sama — hanya daun pintunya yang berganti.</p>
+            <p class="lead">Inilah gapura utama Citadel — menara emas berlapis, ukiran wayang emas, dan plakat RIVALISME UNIVERSE. Satu gapura ini melayani semua ruangan: geser daun pintunya untuk memilih pintu — ketuk nama ruangan atau panahnya — lalu terus gulir: kedua daunnya berayun membuka, kamera masuk bersamamu, dan isi ruangan itu menanti di dalam.</p>
           </div>
           <div class="chrome">
             <div class="chrome-top">
               <span class="room-name" id="mgRoomName">Gapura Utama</span>
-              <span class="gate-style">Satu Gapura · Tujuh Pintu</span>
             </div>
             <div class="chrome-bottom">
               <div class="hint">
@@ -1108,22 +1222,146 @@
             <button class="dp-arrow dp-prev" id="dpPrev" type="button" aria-label="Geser ke pintu sebelumnya">‹</button>
             <button class="dp-arrow dp-next" id="dpNext" type="button" aria-label="Geser ke pintu berikutnya">›</button>
           </div>
+          <!-- Manifesto float (Tuan, 6 Dec 02:04): ALL of the
+               manifesto text lives HERE, inside the gate, floating
+               over the locked statue — there is no static manifesto
+               section any more. The column rises with the scroll
+               and each block dissolves as it reaches Srikandi's
+               feet on the fountain pedestal; after the last block
+               the back button fades in. The blocks are Tuan's
+               verbatim text, moved here unchanged. -->
+          <div class="mf-layer" id="mfLayer" aria-label="Manifesto RIVALISME">
+            <div class="mf-col" id="mfCol">
+        <div class="mf-block">
+          <p class="mf-eyebrow">An Independent Mind / 2026</p>
+          <p class="mf-logo"><svg class="mf-logo-svg" role="img" aria-label="Logo RIVALISME" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="238 274 1126 850">
+  <defs>
+    <linearGradient id="mfGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6D2F"/>
+      <stop offset="35%" stop-color="#E8C878"/>
+      <stop offset="55%" stop-color="#B08D3E"/>
+      <stop offset="80%" stop-color="#F4E2A8"/>
+      <stop offset="100%" stop-color="#9C7A33"/>
+    </linearGradient>
+    <linearGradient id="mfSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9BDC4"/>
+      <stop offset="40%" stop-color="#F2F2F5"/>
+      <stop offset="60%" stop-color="#9AA0A8"/>
+      <stop offset="100%" stop-color="#E8E8EC"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,1600) scale(0.1,-0.1)"><path d="M9191 13242 c-17 -15 -277 -403 -1104 -1649 -109 -164 -244 -366
+-300 -448 -215 -318 -609 -921 -800 -1225 -32 -52 -79 -123 -103 -157 -24 -34
+-44 -66 -44 -71 0 -5 8 -16 18 -25 17 -15 77 -17 655 -17 l637 0 97 37 c254
+95 488 142 743 150 186 6 322 -5 470 -37 182 -39 449 -148 589 -241 l83 -54
+-154 -6 c-84 -3 -183 -9 -221 -14 l-68 -7 -63 -97 c-76 -114 -239 -368 -429
+-668 -76 -120 -197 -310 -269 -423 -72 -113 -227 -360 -345 -550 -118 -190
+-230 -368 -249 -397 -18 -28 -97 -157 -175 -285 -78 -128 -143 -234 -144 -236
+-2 -2 -20 23 -40 55 -21 32 -65 96 -99 143 -34 47 -77 111 -95 142 -18 32 -41
+68 -52 80 -35 40 -257 367 -342 505 -47 77 -88 133 -97 133 -15 0 -230 -179
+-540 -449 -80 -70 -187 -162 -237 -205 -51 -42 -93 -82 -93 -87 0 -5 25 -46
+56 -89 56 -81 88 -129 347 -535 159 -248 422 -643 582 -875 116 -167 271 -395
+454 -665 149 -221 144 -214 161 -215 22 0 301 407 1174 1715 301 451 689 1032
+862 1290 352 525 834 1256 1089 1650 315 488 642 983 1271 1925 712 1066 1216
+1839 1217 1870 l2 25 -390 7 c-214 4 -1210 9 -2213 12 -1684 4 -1824 3 -1841
+-12z m2613 -544 c-4 -7 -15 -22 -24 -33 -17 -19 -89 -130 -376 -584 -313 -493
+-366 -576 -475 -741 -63 -96 -166 -254 -229 -350 -62 -96 -202 -310 -310 -475
+-108 -165 -209 -321 -225 -346 l-29 -47 -310 -6 c-171 -4 -583 -7 -916 -9
+-483 -2 -619 1 -676 12 l-72 14 206 306 c220 328 591 877 980 1451 133 195
+311 460 397 588 l155 232 956 0 c761 0 954 -3 948 -12z" fill="url(#mfGold)"/><path d="M2483 13243 l-103 -4 0 -28 c0 -19 46 -100 148 -257 162 -251 619
+-938 808 -1214 179 -262 684 -1015 1238 -1845 541 -811 675 -1009 967 -1435
+107 -157 233 -341 278 -410 94 -140 118 -170 139 -170 21 0 822 786 822 807 0
+7 -93 156 -207 331 -261 402 -389 599 -539 835 -148 233 -567 875 -910 1397
+-143 217 -324 494 -403 615 -78 121 -243 375 -366 565 -123 189 -222 346 -220
+348 2 2 302 6 666 8 637 3 664 4 682 23 28 27 34 78 28 234 -6 135 -7 139 -33
+162 l-26 23 -514 6 c-626 7 -2314 13 -2455 9z" fill="url(#mfGold)"/></g>
+  <g transform="translate(0,1600) scale(0.1,-0.1)"><path d="M8855 9833 c-240 -22 -631 -134 -850 -245 -177 -89 -473 -285 -710
+-471 -275 -216 -424 -355 -1122 -1040 -106 -104 -209 -202 -230 -219 -21 -16
+-92 -82 -158 -147 -275 -268 -550 -451 -795 -529 -167 -53 -199 -57 -430 -56
+-203 0 -220 2 -301 27 -204 62 -386 203 -491 379 -24 40 -59 119 -78 177 -20
+57 -40 106 -46 108 -7 2 -21 -40 -35 -104 -19 -88 -23 -136 -23 -258 1 -169
+11 -233 60 -384 46 -141 102 -236 202 -342 196 -208 447 -316 787 -338 410
+-27 729 82 1380 472 122 73 381 252 404 279 9 11 54 52 101 91 47 39 150 128
+230 197 299 261 516 442 540 452 13 5 144 127 290 272 326 323 487 464 765
+672 465 349 817 528 1198 609 67 15 129 30 138 35 20 11 229 30 357 33 l94 2
+-83 54 c-197 130 -506 239 -769 271 -79 9 -334 11 -425 3z" fill="url(#mfSilver)"/></g>
+</svg></p>
+          <h2 class="mf-name">RIVALISME.</h2>
+          <p class="mf-tagline">Ideas. Systems. Freedom.</p>
+        </div>
+        <div class="mf-block">
+          <p class="mf-quote">“Question everything. Begin with yourself.”</p>
+          <p>A personal archive of ideas, experiments, philosophies and systems. Independent thinking · Experimental engineering · Systems &amp; civilization.</p>
+        </div>
+        <div class="mf-block">
+          <h3 class="mf-h">Manifesto / About</h3>
+          <p>RIVALISME adalah arsip pribadi: tempat saya menyimpan ide, eksperimen, filosofi, dan sistem yang saya bangun — dari agen AI di HP sendiri sampai puisi yang ditulis bertahun-tahun lalu. Bukan blog developer, bukan situs startup, bukan portfolio. Ini catatan perjalanan berpikir.</p>
+        </div>
+        <div class="mf-block">
+          <p>Nama ini lahir dari satu keyakinan: the mind is its own greatest rival. Lawan terbesar pikiran bukan orang lain — melainkan dirinya sendiri. Setiap tulisan di sini adalah satu ronde melawan pikiran saya yang kemarin.</p>
+        </div>
+        <div class="mf-block">
+          <h3 class="mf-h">Prinsip editorial</h3>
+          <p>Tidak semua tulisan harus benar. Tetapi setiap tulisan harus jujur tentang apa yang diketahui, apa yang diasumsikan, dan apa yang masih dipertanyakan. Kalau pandangan saya berubah, tulisan lama tidak dihapus — revisinya dicatat di Evolution Log di akhir setiap artikel, beserta alasannya.</p>
+        </div>
+        <div class="mf-block">
+          <h3 class="mf-h">Karakter</h3>
+          <ul class="mf-traits">
+            <li>Intelektual — bukan akademis yang kaku.</li>
+            <li>Rebellious — bukan sekadar anti-mainstream.</li>
+            <li>Minimalis — tetapi punya kedalaman visual.</li>
+            <li>Eksperimental — tetapi tetap terstruktur.</li>
+            <li>Personal — tetapi dengan perspektif universal.</li>
+          </ul>
+        </div>
+        <div class="mf-block">
+          <h3 class="mf-h">Penulis</h3>
+          <p>Achmad Rival — Independent AI Systems Builder. Membangun sistem multi-agent, riset dan analisis mesin trading, dan riset keamanan dengan bantuan AI. Menulis puisi sejak 2017.</p>
+        </div>
+      
+            </div>
+            <button class="mf-back" id="mfBack" type="button">← Kembali ke Gapura — Ganti Pintu</button>
+          </div>
+          <!-- 1 · Blencong intro (Claude's implementation, adopted
+               5 Dec 23:16; RESEATED 5 Dec 23:31 at Tuan's word): the
+               lamp overlay lives HERE, inside the gapura's own
+               stage, over the real scene — ONE sheet of darkness (a
+               radial gradient whose hole of light is centred on
+               Claude's hanging lamp) covering the actual gate, its
+               doors and its selector. Scrolling lifts the lamp
+               smoothly up while the light grows — the radius
+               swelling, the dark fading last — until the interactive
+               gapura stands whole and fully lit, with no stage
+               change at all. By night the light pool runs tighter
+               and the lamp's light dominates; the gate photo itself
+               swaps siang / malam through the shared .gate-img
+               mechanism, exactly as before. -->
+          <div id="blencong" role="dialog" aria-label="Pembuka Rivalisme Citadel">
+            <div class="gelap" aria-hidden="true"></div>
+            <div class="gantung" id="lampGantung" aria-hidden="true">
+              <div class="pijar"></div>
+              <img id="lampImg" src="[ASSET:image/webp:20f20a4aef4c:stripped-for-reference]" alt="" />
+            </div>
+            <p class="teks" id="lampTeks">
+              <span class="kalimat">
+                <span class="kalimat-line kalimat-line-1">Each of us is the protagonist of our own story.</span>
+                <span class="kalimat-line kalimat-line-2">So write yours before someone else writes it for you.</span>
+                <span class="kalimat-sign">—R</span>
+              </span>
+              <span class="ajakan">Gulir untuk menyalakan ⌄</span>
+            </p>
+            <button class="lewati" id="lampLewati" type="button">Lewati</button>
+          </div>
         </div>
       </div>
 
-      <!-- 3 · Past the gapura: where the visitor has arrived, and the
-           way back to the gate to slide to another door. -->
-      <div class="home-after" id="homeAfter">
-        <p class="eyebrow">Halaman Dalam</p>
-        <h2 id="afterTitle">Halaman Dalam Citadel</h2>
-        <p class="lead" id="afterLine">
-          Kamu masuk lewat <strong>Pintu Utama</strong> — halaman dalam Citadel, dengan
-          seluruh kastilnya menjulang di sekelilingmu. Tujuh ruangan menunggu di balik
-          gapura yang sama: <strong>gulir kembali ke atas</strong> menuju gapura, geser
-          daun pintunya ke ruangan yang kamu tuju, lalu gulir turun untuk membukanya.
-        </p>
-        <button class="after-btn" id="backToGapura" type="button">← Kembali ke Gapura — Ganti Pintu</button>
-      </div>
+
+      <!-- 3 · Past the gapura: NOTHING. The duplicate back button
+           that used to sit here is deleted (Tuan, 6 Dec 02:23) —
+           the only "← Kembali ke Gapura — Ganti Pintu" button on
+           the page is .mf-back inside the gate. With the empty hall
+           gone, the footer follows the gate directly and shows in
+           full at the bottom of the scroll. -->
     </section>
     <!-- Room 1: Grand Hall — FINAL Duomo gate (Arjuna left, Bima right,
          lion-ring oak doors), in siang and malam variants. -->
@@ -1131,28 +1369,38 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:bb9c71422194:stripped-for-reference]" data-siang="[ASSET:image/webp:bb9c71422194:stripped-for-reference]" data-malam="[ASSET:image/webp:8c3a2ee84edc:stripped-for-reference]" alt="" />
+            <!-- FOTO LAMA DIHAPUS (Tuan, 6 Des 00:45): the old hall
+                 photo — dome, guardians and all — is GONE from this
+                 room. The interior layer now carries its OWN solid
+                 dark background (Tuan, 6 Des 01:03 — the blurred
+                 backdrop photo is no longer displayed anywhere), and
+                 the ONE statue of the room is the sharp feathered
+                 photo in the .statue layer below, fitted to the box
+                 Tuan drew (see fitStatue). Exactly one dewi, nothing
+                 of the old statues behind her. -->
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:d3de68ba6ff2:stripped-for-reference]" data-siang="[ASSET:image/webp:d3de68ba6ff2:stripped-for-reference]" data-malam="[ASSET:image/webp:d6e1b720bed0:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-siang="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-malam="[ASSET:image/webp:e8129256efb6:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-siang="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-malam="[ASSET:image/webp:e8129256efb6:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-siang="[ASSET:image/webp:7cc218fab07f:stripped-for-reference]" data-malam="[ASSET:image/webp:e8129256efb6:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1165,8 +1413,8 @@
             Satu gapura untuk semua ruangan — yang berganti hanya daun pintunya. Untuk
             Grand Hall: <strong>pintu oak gelap berengsel besi dengan ring singa
             kuningan</strong>. Di dalam: aula kubah raksasa dengan oculus
-            di puncaknya, dan kamera mengarah ke <strong>tiga patung penjaga</strong> yang
-            berdiri di tengah aula.
+            di puncaknya, dan kamera mengarah ke <strong>patung Dewi Kunti</strong> —
+            marmer putih di atas air mancur emas — yang berdiri di tengah aula.
           </p>
           <ul class="float-contents">
             <li>
@@ -1177,9 +1425,9 @@
             </li>
             <li>
               <span class="num">02</span>
-              <h3>Tiga Penjaga Aula</h3>
+              <h3>Dewi Kunti, Penjaga Aula</h3>
               <span class="chip">Berdiri</span>
-              <p>Patung wayang bersayap di tengah, sang pemanah di kiri, penjaga berseragam di kanan — di bawah cahaya oculus.</p>
+              <p>Patung marmer putih memegang bola emas, berdiri di atas air mancur emas di tengah aula — di bawah cahaya oculus.</p>
             </li>
             <li>
               <span class="num">03</span>
@@ -1218,28 +1466,29 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:ba9ec0aed876:stripped-for-reference]" data-siang="[ASSET:image/webp:ba9ec0aed876:stripped-for-reference]" data-malam="[ASSET:image/webp:0bb02cd578be:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:04071e6c024b:stripped-for-reference]" data-siang="[ASSET:image/webp:04071e6c024b:stripped-for-reference]" data-malam="[ASSET:image/webp:030b535699c2:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-siang="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-malam="[ASSET:image/webp:0bcc9b5005b9:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-siang="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-malam="[ASSET:image/webp:0bcc9b5005b9:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-siang="[ASSET:image/webp:8210e5a8293a:stripped-for-reference]" data-malam="[ASSET:image/webp:0bcc9b5005b9:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1252,8 +1501,9 @@
             Gapuranya sama seperti ruangan lain — yang berganti daun pintunya: <strong>roda
             gigi dan kompas kuningan</strong> tertanam di kayu gelap, dikelilingi relief
             rasi wayang. Di dalam, cahaya
-            bulan jatuh menembus kubah ke peta bintang di lantai — dan kamera mengarah ke
-            <strong>meja kerja sang pengamat</strong>, penuh bola armiler, globe langit, dan lilin.
+            bulan jatuh menembus kubah ke peta bintang di lantai — dan di tengah ruangan
+            berdiri <strong>patung Dewi Ratih</strong>, marmer putih di atas air mancur
+            emas, memegang teleskop dan globe langit.
           </p>
           <ul class="float-contents">
             <li>
@@ -1305,28 +1555,29 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:c4282b1afcc1:stripped-for-reference]" data-siang="[ASSET:image/webp:c4282b1afcc1:stripped-for-reference]" data-malam="[ASSET:image/webp:cfe7380df43e:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:1cf726df583d:stripped-for-reference]" data-siang="[ASSET:image/webp:1cf726df583d:stripped-for-reference]" data-malam="[ASSET:image/webp:7308108f7f81:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-siang="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-malam="[ASSET:image/webp:ae0ca7fe63a9:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-siang="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-malam="[ASSET:image/webp:ae0ca7fe63a9:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-siang="[ASSET:image/webp:39130705eb76:stripped-for-reference]" data-malam="[ASSET:image/webp:ae0ca7fe63a9:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1338,8 +1589,9 @@
           <p class="lead">
             Gapuranya sama seperti ruangan lain — daun pintunya <strong>berpanel naskah
             dengan ketukan burung hantu kuningan</strong>, di bawah relief buku terbuka
-            dan bulu pena. Di dalam, rak buku menjulang sampai langit-langit — dan kamera mengarah ke
-            <strong>patung wayang di ujung ruangan</strong>, tepat di atas meja baca penuh naskah.
+            dan bulu pena. Di dalam, rak buku menjulang sampai langit-langit — dan di tengah
+            ruangan berdiri <strong>patung Dewi Drupadi</strong>, marmer putih di atas air
+            mancur emas, memegang buku kuno yang terbuka.
           </p>
           <ul class="float-contents">
             <li>
@@ -1374,7 +1626,7 @@
               <span class="chev" aria-hidden="true">⌄</span>
             </div>
             <div class="meter" role="img" aria-label="Indikator keterbukaan gerbang Grand Library">
-              <span class="m-label">Gerbang Library</span>
+              <span class="m-label">Gerbang Grand Library</span>
               <span class="bar"><i></i></span>
               <span class="pct">0%</span>
             </div>
@@ -1392,29 +1644,30 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:3181c1cd7cf7:stripped-for-reference]" data-siang="[ASSET:image/webp:3181c1cd7cf7:stripped-for-reference]" data-malam="[ASSET:image/webp:ce8cf2583900:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:97c6b7fa83b2:stripped-for-reference]" data-siang="[ASSET:image/webp:97c6b7fa83b2:stripped-for-reference]" data-malam="[ASSET:image/webp:e6b19be268f3:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
             <div class="scan"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-siang="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-malam="[ASSET:image/webp:8f6eb6cf13c4:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-siang="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-malam="[ASSET:image/webp:8f6eb6cf13c4:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-siang="[ASSET:image/webp:3ac6f47bd154:stripped-for-reference]" data-malam="[ASSET:image/webp:8f6eb6cf13c4:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1427,9 +1680,9 @@
             Di gapura yang sama seperti ruangan lain, daun pintunya baja berukir
             <strong>jalur sirkuit bercahaya cyan</strong>, di bawah hologram
             globe yang melayang dan tulisan INVENTORS WING menyala bergaya aksara Jawa. Di dalam gelap: sebuah proyektor
-            kuningan di atas meja kerja memancarkan berkas cahaya ke atas — dan kamera meluncur
-            masuk menuju <strong>hologram menara Citadel</strong> yang berputar perlahan di
-            atas meja, dikelilingi cincin data dan panel terminal.
+            kuningan di atas meja kerja memancarkan berkas cahaya ke atas — dan di tengah
+            ruangan berdiri <strong>patung Dewi Subhadra</strong>, marmer putih di atas air
+            mancur emas, memegang gir kuningan, dikelilingi cincin data dan panel terminal.
           </p>
           <p class="term-line">SYS &gt; BOOT: CITADEL_CORE… ONLINE · POWER 87% // STABLE · SCAN: STRUCTURAL_INTEGRITY — 96.3%</p>
           <ul class="float-contents">
@@ -1471,7 +1724,7 @@
               <span class="chev" aria-hidden="true">⌄</span>
             </div>
             <div class="meter" role="img" aria-label="Indikator keterbukaan gerbang Inventor's Wing">
-              <span class="m-label">Gerbang Inventor</span>
+              <span class="m-label">Gerbang Inventor’s Wing</span>
               <span class="bar"><i></i></span>
               <span class="pct">0%</span>
             </div>
@@ -1488,28 +1741,29 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:a2811fb5b2b5:stripped-for-reference]" data-siang="[ASSET:image/webp:a2811fb5b2b5:stripped-for-reference]" data-malam="[ASSET:image/webp:d62282c913a3:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:88511d879c99:stripped-for-reference]" data-siang="[ASSET:image/webp:88511d879c99:stripped-for-reference]" data-malam="[ASSET:image/webp:3f992f1c3645:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-siang="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-malam="[ASSET:image/webp:3cde12c54ae8:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-siang="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-malam="[ASSET:image/webp:3cde12c54ae8:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-siang="[ASSET:image/webp:4d3cf906c6b7:stripped-for-reference]" data-malam="[ASSET:image/webp:3cde12c54ae8:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1522,7 +1776,8 @@
             Gapuranya sama seperti ruangan lain — daun pintunya <strong>ukiran pedagang
             wayang dan tumpahan koin emas</strong>, dengan karung rempah dan kain sutra menumpuk di kaki pintu.
             Di dalam: aula pasar beratap lengkung, kios-kios kayu berjejer di kiri-kanan lorong —
-            dan kamera mengarah ke <strong>meja dagang utama</strong> berselimut sutra di ujung aula.
+            dan di tengah aula berdiri <strong>patung Dewi Sri</strong>, marmer putih di atas
+            air mancur emas, memegang timbangan dan kantong koin.
           </p>
           <ul class="float-contents">
             <li>
@@ -1574,28 +1829,29 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:c930fcb7e6db:stripped-for-reference]" data-siang="[ASSET:image/webp:c930fcb7e6db:stripped-for-reference]" data-malam="[ASSET:image/webp:0902e1d43b35:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:b6329c1a2b7e:stripped-for-reference]" data-siang="[ASSET:image/webp:b6329c1a2b7e:stripped-for-reference]" data-malam="[ASSET:image/webp:ce3a22fc51d8:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-siang="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-malam="[ASSET:image/webp:9f4fa994b8c2:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-siang="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-malam="[ASSET:image/webp:9f4fa994b8c2:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-siang="[ASSET:image/webp:a8b59fd8d655:stripped-for-reference]" data-malam="[ASSET:image/webp:9f4fa994b8c2:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1607,8 +1863,9 @@
           <p class="lead">
             Gapuranya sama seperti ruangan lain — daun pintunya <strong>jati ukir wayang
             tembus cahaya</strong>, menyala hangat dari dalam. Di dalam,
-            lukisan Renaissance berdampingan dengan wayang kulit di atas pedestal — dan kamera
-            mengarah ke <strong>Arjuna emas</strong> di barisan depan galeri.
+            lukisan Renaissance berdampingan dengan wayang kulit di atas pedestal — dan di
+            tengah galeri berdiri <strong>patung Sri Buana</strong>, marmer putih di atas air
+            mancur emas, memegang kuas dan palet.
           </p>
           <ul class="float-contents">
             <li>
@@ -1642,8 +1899,8 @@
               <span>Gulir ke bawah — gerbang membuka perlahan</span>
               <span class="chev" aria-hidden="true">⌄</span>
             </div>
-            <div class="meter" role="img" aria-label="Indikator keterbukaan gerbang Gallery">
-              <span class="m-label">Gerbang Gallery</span>
+            <div class="meter" role="img" aria-label="Indikator keterbukaan gerbang Art Gallery">
+              <span class="m-label">Gerbang Art Gallery</span>
               <span class="bar"><i></i></span>
               <span class="pct">0%</span>
             </div>
@@ -1661,28 +1918,29 @@
       <div class="stage">
         <div class="wrap">
           <div class="layer interior" aria-hidden="true">
-            <img class="interior-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="interior-img" src="[ASSET:image/webp:bf1ea627f4a5:stripped-for-reference]" data-siang="[ASSET:image/webp:bf1ea627f4a5:stripped-for-reference]" data-malam="[ASSET:image/webp:fcd2e5cc8388:stripped-for-reference]" alt="" />
+            <div class="statue"><img class="statue-img" src="[ASSET:image/webp:58b52a1a38b0:stripped-for-reference]" data-siang="[ASSET:image/webp:58b52a1a38b0:stripped-for-reference]" data-malam="[ASSET:image/webp:dae2c5c6ea6b:stripped-for-reference]" alt="" /></div>
             <div class="interior-shade"></div>
             <div class="door-shadow"></div>
             <div class="glow"></div>
           </div>
           <div class="door-backing" aria-hidden="true">
-            <img class="door-backing-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="door-backing-img gate-img" src="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-siang="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-malam="[ASSET:image/webp:9cfbea276cf5:stripped-for-reference]" alt="" />
             <div class="backing-shade"></div>
           </div>
           <div class="layer gate-layer" aria-hidden="true">
-            <img class="gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+            <img class="gate-img" src="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-siang="[ASSET:image/webp:67c72e936867:stripped-for-reference]" data-malam="[ASSET:image/webp:725f630ffe16:stripped-for-reference]" alt="" />
           </div>
           <div class="door door-left" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-siang="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-malam="[ASSET:image/webp:9cfbea276cf5:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
           </div>
           <div class="door door-right" aria-hidden="true">
             <div class="door-face">
-              <img class="door-img gate-img" src="[ASSET:image/webp:stripped-for-reference]" data-siang="[ASSET:image/webp:stripped-for-reference]" data-malam="[ASSET:image/webp:stripped-for-reference]" alt="" />
+              <img class="door-img gate-img" src="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-siang="[ASSET:image/webp:535676cee478:stripped-for-reference]" data-malam="[ASSET:image/webp:9cfbea276cf5:stripped-for-reference]" alt="" />
               <div class="edge-shade"></div>
             </div>
             <div class="door-edge"></div>
@@ -1694,8 +1952,9 @@
           <p class="lead">
             Gapuranya sama seperti ruangan lain — daun pintunya <strong>berengsel kuningan
             berbentuk buku</strong>, dikelilingi relief wayang pembawa gulungan. Di dalam, rak arsip bertingkat
-            mengelilingi menara, tangga spiral naik ke galeri — dan kamera mengarah ke
-            <strong>kronik raksasa yang terbuka</strong> di meja, di bawah patung sang juru tulis.
+            mengelilingi menara, tangga spiral naik ke galeri — dan di tengah menara berdiri
+            <strong>patung Nyi Roro Kidul</strong>, marmer putih di atas air mancur emas,
+            memegang gulungan dan kunci, di atas kronik raksasa yang terbuka.
           </p>
           <ul class="float-contents">
             <li>
@@ -1730,7 +1989,7 @@
               <span class="chev" aria-hidden="true">⌄</span>
             </div>
             <div class="meter" role="img" aria-label="Indikator keterbukaan gerbang Archive Tower">
-              <span class="m-label">Gerbang Archive</span>
+              <span class="m-label">Gerbang Archive Tower</span>
               <span class="bar"><i></i></span>
               <span class="pct">0%</span>
             </div>
@@ -1757,9 +2016,19 @@
       </div>
     </section>
 
+    <!-- Footer (Tuan, 6 Dec 02:39): the Kontak line and the
+         RIVALISME. sign-off no longer float with the manifesto —
+         they live HERE, at the very bottom of the scroll, in place
+         of the old "Rivalisme Citadel" brand line. This one footer
+         closes the page for Pintu Utama and for every room alike
+         (it follows the room-end section in the document). The
+         words are Tuan's, verbatim. -->
     <footer class="site-footer">
-      <p class="f-brand">Rivalisme Citadel</p>
-      <p>Satu gapura megah untuk semua ruangan — yang berganti hanya daun pintunya: Grand Hall, Observatorium, Grand Library, Inventor's Wing, The Bazaar, Art Gallery, dan Archive Tower, masing-masing dalam versi siang dan malam.</p>
+      <p class="f-contact">Kontak: <a href="mailto:unuser.v01@gmail.com">unuser.v01@gmail.com</a> · <a href="https://github.com/unuserv01-lab">GitHub</a> · Telegram</p>
+      <p class="f-name">RIVALISME.</p>
+      <p class="f-copy">© 2026</p>
+      <p class="f-links"><a href="https://rivalisme-blog.vercel.app/">Semua tulisan</a> <a href="https://github.com/unuserv01-lab">GitHub</a> Telegram</p>
+      <p class="f-motto">INDEPENDENT THINKING · EXPERIMENTAL ENGINEERING · SYSTEMS &amp; CIVILIZATION</p>
     </footer>
 
     <script>
@@ -1848,7 +2117,7 @@
             spring: 70,
             mask: 'M201 955 L201 450 A301 35 0 0 1 803 450 L803 955 Z',
             origin: '50% 66%',
-            gateName: 'Gerbang Library',
+            gateName: 'Gerbang Grand Library',
             doneText: 'Selamat datang di Grand Library'
           },
           inv: {
@@ -1857,7 +2126,7 @@
             spring: 10,
             mask: 'M225 978 L225 452 L800 452 L800 978 Z',
             origin: '51% 68%',
-            gateName: 'Gerbang Inventor',
+            gateName: 'Gerbang Inventor\u2019s Wing',
             doneText: 'Selamat datang di Inventor\u2019s Wing'
           },
           bazaar: {
@@ -1875,8 +2144,8 @@
             spring: 200,
             mask: 'M295 885 L295 500 A205 95 0 0 1 705 500 L705 885 Z',
             origin: '50% 62%',
-            gateName: 'Gerbang Gallery',
-            doneText: 'Selamat datang di Gallery'
+            gateName: 'Gerbang Art Gallery',
+            doneText: 'Selamat datang di Art Gallery'
           },
           arc: {
             ia: 1184 / 2096,
@@ -1894,7 +2163,7 @@
             // other room's advanced.
             origin: '50% 62%',
             imgMin: 1.05,
-            gateName: 'Gerbang Archive',
+            gateName: 'Gerbang Archive Tower',
             doneText: 'Selamat datang di Archive Tower'
           }
         };
@@ -1908,12 +2177,13 @@
         for (var ck in CONFIG) {
           window.__DOORS[ck] = {
             ia: CONFIG[ck].ia, door: CONFIG[ck].door, spring: CONFIG[ck].spring,
+            origin: CONFIG[ck].origin,
             gateName: CONFIG[ck].gateName, doneText: CONFIG[ck].doneText
           };
         }
 
         function svgURI(inner) {
-          return 'url("[ASSET:image/svg+xml,%3Csvg:stripped-for-reference] xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1000 1000\' preserveAspectRatio=\'none\'%3E'
+          return 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1000 1000\' preserveAspectRatio=\'none\'%3E'
             + inner + '%3C/svg%3E")';
         }
         // The ONLY masks left in the scene are the two small door-leaf
@@ -1958,6 +2228,8 @@
               name: track.getAttribute('aria-label') || '',
               gateLayer: track.querySelector('.gate-layer'),
               interiorImg: interiorImg,
+              statue: track.querySelector('.statue'),
+              statueImg: track.querySelector('.statue-img'),
               interiorShade: track.querySelector('.interior-shade'),
               backing: track.querySelector('.door-backing'),
               backingImg: track.querySelector('.door-backing-img'),
@@ -1992,6 +2264,14 @@
             // under the single gapura, a leaf's arch spring depends on
             // how its source doorway maps onto the gapura's doorway.
             interiorImg.style.transformOrigin = cfg.origin;
+            // The iconic statue rides the interior's own push-in
+            // (applyRoom gives the wrapper the interior's iScale),
+            // but its size, centre and transform-origin are NOT the
+            // room's focal point: they are solved at layout time by
+            // fitStatue (see layoutRoom) so the whole figure fits
+            // the screen at the end of the camera pass — the old
+            // focal-point placement at 84% of the layer left only
+            // her legs in frame (see the .statue CSS note).
             if (cfg.flipRight) r.doorRightImg.style.transform = 'scaleX(-1)';
             track.querySelector('.back-btn').addEventListener('click', function () {
               window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -2083,6 +2363,59 @@
           room.wrap.style.transform = 'translate(' + (room.tx || 0) + 'px,' + (room.ty || 0) + 'px) scale(' + s + ')';
         }
 
+        /* FIT THE STATUE TO THE SCREEN, NOT TO THE LAYER (fix, 6 Dec).
+           The statue photo rides two zooms: the wrap's camera pass
+           (passMax about the doorway centre) and its own wrapper's
+           push-in (imgMax about the wrapper's origin). Solved forward
+           from a layer size, the old 84%-of-layer photo ended the
+           pass cropped to its lower half. Solved BACKWARD from the
+           screen instead: choose the on-screen box the photo must
+           occupy when the pass completes — then divide the zooms back
+           out to get the layer-space size, and place the photo's
+           centre so the wrap zoom lands it exactly on that box (the
+           wrapper's origin is the photo's own centre, so the push-in
+           grows it in place and the wrap mapping above is exact). At
+           rest the photo is small behind the closed doors; through
+           the opening doorway it grows, whole, inside the doorway's
+           frame; inside the room it stands whole above the text. */
+        function fitStatue(room, W, H) {
+          if (!room.statue || !room.statueImg) return;
+          var img = room.statueImg;
+          var P = room.passMax || 2, I = room.imgMax || 1.3;
+          var G = GAPURA.door;
+          var owX = ((G.lx0 + G.rx1) / 2) * room.iw, owY = ((G.top + G.bottom) / 2) * room.ih;
+          /* GARIS HIJAU (Tuan, 6 Des 01:03): he drew the box himself
+             on a Bazaar screenshot — a rectangle around the statue
+             photo, top edge just below the header buttons, side
+             edges ~13% in from the screen's sides, bottom edge at
+             ~65% of his screenshot (which carries the app chrome
+             above and below the page, so ≈ 75% of the page height).
+             The photo must FILL that box. The box he drew has
+             nearly the photo's own aspect (0.59 vs 0.565), so the
+             fit is by height — top 15% of H, bottom 75% of H,
+             centre at 45% of H — and the width follows from the
+             aspect: at 390×844 the photo spans ≈ 73% of the width,
+             margins ≈ 13% a side, right on his side lines. A width
+             guard (never wider than 80% of W) keeps short, wide
+             stages from blowing the photo past his lines. The
+             previous fit (52% of H, centre 30.5%) left the photo
+             visibly smaller than his box on every side. What
+             surrounds the photo is no longer the blurred photo
+             itself but the interior layer's own solid dark
+             background (see the .layer.interior CSS note). */
+          var ar = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1184 / 2096;
+          var tH = Math.min(0.60 * H, 0.80 * W / ar), tCx = W / 2, tCy = 0.45 * H;
+          var h = tH / (P * I);
+          var w = h * ar;
+          var cx = owX + (tCx - (room.tx || 0) - owX) / P;
+          var cy = owY + (tCy - (room.ty || 0) - owY) / P;
+          img.style.width = w + 'px';
+          img.style.height = h + 'px';
+          img.style.left = cx + 'px';
+          img.style.top = cy + 'px';
+          room.statue.style.transformOrigin = cx + 'px ' + cy + 'px';
+        }
+
         function layoutRoom(room) {
           var W = room.stage.clientWidth, H = room.stage.clientHeight;
           if (!W || !H) return; // hidden room: laid out when it becomes active
@@ -2120,6 +2453,7 @@
           // raise the floor with imgMin so its interior never dollies
           // backwards (Archive — see its CONFIG note).
           room.imgMax = Math.max(room.cfg.imgMin || 0.85, Math.min(1.5, 3 / room.passMax));
+          fitStatue(room, W, H);
           setWrap(room);
           room.wrap.style.perspective = (iw * 0.85) + 'px';
           placeDoor(room, room.doorLeft, room.doorLeftImg, 'L');
@@ -2198,7 +2532,9 @@
           // brightness/saturate filter repainted the full-screen photo
           // every frame and re-applied the doorway mask with it — the
           // arch boundary shimmered and tore in every room.
-          room.interiorImg.style.transform = 'scale(' + (1.02 + ((room.imgMax || 1.3) - 1.02) * pass) + ')';
+          var iScale = 'scale(' + (1.02 + ((room.imgMax || 1.3) - 1.02) * pass) + ')';
+          room.interiorImg.style.transform = iScale;
+          if (room.statue) room.statue.style.transform = iScale;
           room.interiorShade.style.opacity = (1 - e) * 0.55;
           room.doorShadow.style.opacity = e * 0.85;
           room.glow.style.opacity = e * 0.55;
@@ -2359,7 +2695,7 @@
            visit; the doors keep the geometry of the shared composition. */
         var modeToggle = document.getElementById('modeToggle');
         var modeLabel = document.getElementById('modeLabel');
-        var swapImgs = document.querySelectorAll('.gate-img, .interior-img');
+        var swapImgs = document.querySelectorAll('.gate-img, .interior-img, .statue-img');
         // Preload the night variants so the first swap never flashes.
         for (var g = 0; g < swapImgs.length; g++) {
           var pre = new Image();
@@ -2452,18 +2788,18 @@
       })();
     </script>
     <script>
-      /* Home journey: the puzzle intro and the ONE gapura.
-         PUZZLE — the gapura photo in 12 true jigsaw pieces, scattered
-         at random when the page opens; the scroll flies each piece
-         home until the photo stands whole at the gate stage's exact
-         geometry, where the gapura's stage takes the screen. The
-         same pixels the whole way — no frames, no image swap, no
-         seam. Twelve words float free over the scene and fade as
-         the gate completes. There is no standalone citadel stage
-         (removed 5 Dec 18:40 — the gate's backdrop already shows
-         the same citadel).
-         The lerped scroll makes the assembly glide even on a flicky
-         phone scroll.
+      /* Home journey: the blencong intro and the ONE gapura.
+         BLENCONG — the page opens in darkness under one great
+         antique hanging lamp (Claude's implementation: one sheet of
+         darkness with the light as a growing hole in it) laid OVER
+         THE GAPURA SCENE ITSELF: the overlay lives inside the gate
+         stage, above the real wrap, doors, selector and chrome, so
+         what the growing light reveals is the actual interactive
+         gate — never a backdrop copy, never a second stage taking
+         over. One track carries both journeys: the first 160vh of
+         scroll is the lamp reveal, the rest is the gate's own
+         opening, remapped (see REVEAL_FRAC). The lerped scroll
+         makes the reveal glide even on a flicky phone scroll.
          GAPURA — the single great gate (window.__GAPURA, shared with
          the rooms script). Its door leaves SLIDE between doors: the
          bare arrows at the doorway's sides (or a sideways swipe on
@@ -2487,298 +2823,169 @@
         var DOORS = window.__DOORS || {};
         if (!GAPURA) return;
 
-        /* ---------------- Puzzle intro: 12 pieces, assembled by the scroll ----------------
-           PUZZLE INTRO (Tuan, 5 Dec 22:05; refined 22:17) — replaces
-           the cloud descent AND the welcome card. The gapura photo —
-           the very file the gate stage below is built from — is cut
-           into 12 TRUE jigsaw pieces: each piece's box is its grid
-           cell plus a margin, and the script clips all its layers
-           to a classic knob-and-socket silhouette whose shared
-           edges are generated once for both neighbours, so the
-           pieces interlock exactly and tile the photo seamlessly.
-           Each piece is a small 3D slab (dark side layer for
-           thickness, bevel light, clip-shaped drop shadow, and a
-           rotateX / rotateY lean while it floats). At rest (p=0)
-           every piece is thrown to a scattered pose (offset +
-           rotation + tilt + a slight scale) over the dark
-           backdrop; the scroll then flies the pieces home ONE AT
-           A TIME in a shuffled order (pzOrder — never reading
-           order, never row by row) until, by p≈0.90, every
-           transform is identity and the twelve pieces ARE the gate
-           photo at the gate stage's own geometry. The stage then
-           slides up over it (the maingate track's -100dvh overlap)
-           showing the identical pixels — no jump, no image swap, no
-           seam. The scatter is seeded from the piece index, so it is
-           "random" in arrangement but identical on every load and in
-           both modes — the layout can never jump between visits.
-           The twelve words are a separate floating layer (see the
-           markup): they drift on CSS loops of their own, are NOT
-           attached to any piece, and fade out as the gate completes.
-           Every piece's img is a .gate-img, so the Siang / Malam
-           toggle crossfades the pieces like every other photo. */
-        var flight = document.getElementById('homeFlight');
-        var board = document.getElementById('puzzleBoard');
-        var wordsEl = document.getElementById('puzzleWords');
-        var hint = document.getElementById('flightHint');
-        var hintText = document.getElementById('flightHintText');
+        /* ---------------- Blencong intro: darkness, one great lamp, growing light ----------------
+           BLENCONG INTRO (Claude's implementation, adopted 5 Dec
+           23:16; RESEATED 5 Dec 23:31) — the page opens in darkness:
+           the REAL gapura scene stands behind ONE sheet of darkness
+           (the .gelap radial gradient), and Claude's great antique
+           hanging lamp hangs from the top of the screen, its
+           transparent-ground photo composited straight onto the
+           dark. The overlay is a child of the gate stage itself, so
+           the light's hole reveals the gate's own wrap, doors,
+           selector and chrome — the scene that stays on screen for
+           the whole visit. The scroll drives the gradient's own
+           custom properties, exactly as Claude's gambar() does: the
+           lamp lifts smoothly up out of the top (smoothstep over its
+           own height), the light's radius --r swells with p^1.7
+           toward 1.9× the stage diagonal, its centre --y rides up
+           with the lamp, and only in the last quarter does --dark
+           fade the sheet away. Because the light is a hole IN the
+           darkness rather than layers screened over a photo, nothing
+           stacks and nothing shows an edge. By the latch (p≈0.88)
+           the gate stands whole and fully lit, its selector already
+           live — the visitor simply keeps scrolling and the doors
+           open; there is no second stage and no hand-over anywhere.
+           Day / night: by night the radius runs at 0.85× and the
+           --dark fade starts later (0.82 vs 0.75), so the lamp's
+           light dominates the night reveal; the gate photo itself
+           swaps siang / malam through the shared .gate-img
+           mechanism. Lewati (and Escape, as in Claude's file) skips
+           the reveal by gliding to the end of the reveal segment —
+           the fully lit gate, doors still closed, selector live. */
+        var mgTrackEl = document.getElementById('mainGate');
+        var lampStage = mgTrackEl ? mgTrackEl.querySelector('.stage') : null;
+        var blencong = document.getElementById('blencong');
+        var gantungEl = document.getElementById('lampGantung');
+        var teksEl = document.getElementById('lampTeks');
+        var lewatiEl = document.getElementById('lampLewati');
         var flightTarget = 0, flightCurrent = -1;
-        var pieceEls = board ? board.querySelectorAll('.pz-piece') : [];
-        var pieceSides = board ? board.querySelectorAll('.pz-side') : [];
-        var pieceTops = board ? board.querySelectorAll('.pz-top') : [];
-        var pieceBevels = board ? board.querySelectorAll('.pz-bevel') : [];
-        var piece3ds = board ? board.querySelectorAll('.pz-3d') : [];
-        /* A tiny mulberry32 hash, seeded per piece: well-spread
-           pseudo-random values in [0,1) that are identical on every
-           load (a plain sin-hash correlated badly — nearly every
-           piece drifted the same way). */
-        function pzRnd(i, salt) {
-          var a = (i * 1013 + salt * 7919 + 0x6D2B79F5) | 0;
-          var t = Math.imul(a ^ (a >>> 15), 1 | a);
-          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        var flightLatchP = 0, flightLatchY = 0;
+        var lampH = 0, lampW = 0, lampT = 0, lampGW = 0;
+        /* The lamp bases: applyLamp sets them from the reveal
+           progress and applyLampCover writes them out — the darkness
+           sheet's opacity, the floating text's fade, the Lewati
+           button's fade. There is no cover factor any more: nothing
+           slides over this stage, so nothing else fades them. */
+        var lampDarkBase = 1, lampTeksBase = 1, lampLewatiBase = 1;
+        /* ONE track, two journeys: the maingate track is 530vh with
+           a 100vh stage, i.e. 430vh of scroll. The lamp reveal owns
+           the first 160vh of it (the old flight track's exact
+           scroll length); the gate journey owns the remaining
+           270vh (the old maingate track's exact scroll length).
+           unifiedRaw() is the progress over the whole track; the
+           lamp and the gate each read their own segment of it. */
+        var REVEAL_FRAC = 160 / 430;
+        function trackTotalPx() {
+          if (!mgTrackEl) return 0;
+          return mgTrackEl.offsetHeight - (lampH || window.innerHeight);
         }
-        /* ---- True jigsaw silhouettes (Tuan, 5 Dec 22:17) ----
-           Every internal edge of the 3×4 board is decided ONCE,
-           here: a shared edge is a knob (+1) or a socket (−1) seen
-           from one side, and the neighbour across it automatically
-           gets the exact opposite, so the two curves the script
-           draws on that edge are the same curve — the pieces lock
-           together and the finished photo has no seam. Outer edges
-           stay flat (0). The signs are seeded, so the puzzle is the
-           same puzzle on every load and in both modes. */
-        var PZ_H = []; /* horizontal shared edges: PZ_H[r][c] = bottom edge of cell (c, r-1) = top edge of (c, r), for r = 1..3 */
-        for (var hr = 0; hr < 3; hr++) {
-          var hRow = [];
-          for (var hc = 0; hc < 3; hc++) hRow.push(pzRnd(hr * 3 + hc, 21) < 0.5 ? 1 : -1);
-          PZ_H.push(hRow);
+        function unifiedRaw() {
+          if (!mgTrackEl) return 0;
+          var total = trackTotalPx();
+          var top = mgTrackEl.getBoundingClientRect().top + window.scrollY;
+          return total > 0 ? clamp01((window.scrollY - top) / total) : 0;
         }
-        var PZ_V = []; /* vertical shared edges: PZ_V[r][c] = right edge of cell (c-1, r) = left edge of (c, r), for c = 1..2 */
-        for (var vr = 0; vr < 4; vr++) {
-          var vRow = [];
-          for (var vc = 0; vc < 2; vc++) vRow.push(pzRnd(vr * 2 + vc, 33) < 0.5 ? 1 : -1);
-          PZ_V.push(vRow);
+        /* THREE journeys share the ONE track now (Tuan, 6 Dec
+           02:04): the lamp reveal (160vh of scroll), the gate's own
+           opening (270vh), and — only while Pintu Utama is chosen
+           and the track wears .with-mf — the manifesto float (all
+           the scroll that remains). The segments are measured in
+           pixels off the stage height, exactly as the old 160/430
+           split fell out of the 530vh track's pixel length; with
+           .with-mf the reveal and gate keep their pixel lengths
+           and the manifesto takes the rest. */
+        function segLens() {
+          var H = lampH || window.innerHeight;
+          var reveal = H * 1.6, gate = H * 2.7;
+          var total = trackTotalPx();
+          return { total: total, reveal: reveal, gate: gate, mf: Math.max(0, total - reveal - gate) };
         }
-        function pzEdges(i) {
-          var c = i % 3, r = (i / 3) | 0;
-          return {
-            top: r === 0 ? 0 : -PZ_H[r - 1][c],
-            bottom: r === 3 ? 0 : PZ_H[r][c],
-            left: c === 0 ? 0 : -PZ_V[r][c - 1],
-            right: c === 2 ? 0 : PZ_V[r][c]
-          };
+        function trackScrollPx() {
+          if (!mgTrackEl) return 0;
+          var total = trackTotalPx();
+          var top = mgTrackEl.getBoundingClientRect().top + window.scrollY;
+          var px = window.scrollY - top;
+          return px < 0 ? 0 : (px > total ? total : px);
         }
-        /* One edge of a piece, drawn from (x1,y1) to (x2,y2) with
-           outward normal (nx,ny): flat edges are a straight line;
-           a knob/socket is a classic jigsaw bump — straight to the
-           neck, a narrow waist, a round head wider than the waist,
-           and back — drawn with quadratic curves through points
-           that are symmetric about the edge's centre, so the
-           neighbour's matching edge (same centre, same size,
-           opposite sign, drawn in reverse) traces the identical
-           curve. tab = the bump's height in px (fits the margin). */
-        function pzEdgePath(x1, y1, x2, y2, nx, ny, type, tab) {
-          if (!type) return 'L' + x2.toFixed(2) + ' ' + y2.toFixed(2);
-          var ux = x2 - x1, uy = y2 - y1;
-          var L = Math.sqrt(ux * ux + uy * uy);
-          ux /= L; uy /= L;
-          var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-          var h = type * tab;
-          function pt(along, out) {
-            return (mx + ux * along + nx * out).toFixed(2) + ' ' + (my + uy * along + ny * out).toFixed(2);
-          }
-          var b = L * 0.17, w = L * 0.065, hd = L * 0.145;
-          return 'L' + pt(-b, 0)
-            + ' Q' + pt(-b, h * 0.55) + ' ' + pt(-w, h * 0.48)
-            + ' Q' + pt(-hd - L * 0.03, h * 1.02) + ' ' + pt(-hd, h)
-            + ' Q' + pt(0, h * 1.14) + ' ' + pt(hd, h)
-            + ' Q' + pt(hd + L * 0.03, h * 1.02) + ' ' + pt(w, h * 0.48)
-            + ' Q' + pt(b, h * 0.55) + ' ' + pt(b, 0)
-            + ' L' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+        function layoutLamp() {
+          if (!lampStage) return;
+          lampH = lampStage.clientHeight;
+          lampW = lampStage.clientWidth;
+          if (gantungEl) { lampT = gantungEl.offsetHeight; lampGW = gantungEl.offsetWidth; }
         }
-        /* The full silhouette of piece i inside its expanded box
-           (Wp × Hp px, core cell pw × ph set in by pad on every
-           side), traced clockwise from the core's top-left corner. */
-        function pzClip(i, Wp, Hp, pw, ph, pad, tab) {
-          var e = pzEdges(i);
-          var x0 = pad, y0 = pad, x1 = pad + pw, y1 = pad + ph;
-          var d = 'M' + x0.toFixed(2) + ' ' + y0.toFixed(2);
-          d += pzEdgePath(x0, y0, x1, y0, 0, -1, e.top, tab);
-          d += pzEdgePath(x1, y0, x1, y1, 1, 0, e.right, tab);
-          d += pzEdgePath(x1, y1, x0, y1, 0, 1, e.bottom, tab);
-          d += pzEdgePath(x0, y1, x0, y0, -1, 0, e.left, tab);
-          return 'path("' + d + ' Z")';
-        }
-        /* ---- Assembly order: SHUFFLED, one piece at a time ----
-           (Tuan, 5 Dec 22:17: "numpuk satu per satu tapi acak —
-           gak rapi 1, 2, 3"). The twelve pieces are dealt a random
-           order (a seeded Fisher–Yates shuffle, so the order is
-           scrambled but identical on every load); piece with rank k
-           owns the k-th flight window, and the windows follow each
-           other with only a breath of overlap — at any moment
-           essentially ONE piece is in the air, and it is never the
-           next one in reading order. */
-        var pzOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-        for (var si = pzOrder.length - 1; si > 0; si--) {
-          var sj = Math.floor(pzRnd(si, 47) * (si + 1));
-          var st = pzOrder[si]; pzOrder[si] = pzOrder[sj]; pzOrder[sj] = st;
-        }
-        var pzRank = [];
-        for (var ri = 0; ri < 12; ri++) pzRank[pzOrder[ri]] = ri;
-        var PZ = [];
-        for (var pi = 0; pi < 12; pi++) {
-          var dxf = (pzRnd(pi, 1) * 2 - 1) * 0.46;
-          var dyf = (pzRnd(pi, 2) * 2 - 1) * 0.34;
-          if (Math.abs(dxf) < 0.08 && Math.abs(dyf) < 0.08) dyf = dyf < 0 ? -0.18 : 0.18;
-          PZ.push({
-            dxf: dxf, dyf: dyf,
-            rot: (pzRnd(pi, 3) * 2 - 1) * 28,
-            /* The 3D tilt of the scattered slab: it leans toward
-               and across the camera on top of its flat spin. */
-            tiltX: (pzRnd(pi, 7) * 2 - 1) * 24,
-            tiltY: (pzRnd(pi, 8) * 2 - 1) * 30,
-            sc: 0.84 + pzRnd(pi, 4) * 0.22,
-            rank: pzRank[pi],
-            start: 0.03 + pzRank[pi] * 0.0705,
-            dur: 0.095,
-            dx: 0, dy: 0
-          });
-        }
-        function layoutPuzzle() {
-          if (!flight || !board) return;
-          var stage = flight.querySelector('.flight-stage');
-          var W = stage.clientWidth, H = stage.clientHeight;
-          if (!W || !H) return;
-          var IA = GAPURA.ia, iw, ih;
-          if (W / H >= IA) { iw = W; ih = W / IA; } else { ih = H; iw = H * IA; }
-          var bx = (W - iw) / 2, by = (H - ih) / 2;
-          var pw = iw / 3, ph = ih / 4;
-          /* The jigsaw margin: each piece's box grows by pad on
-             every side so its knobs have somewhere to live; the
-             knob height stays a hair inside the margin, so a tab
-             never reaches past the piece's own box. */
-          var pad = Math.min(pw, ph) * 0.30;
-          var tab = pad * 0.92;
-          var Wp = pw + pad * 2, Hp = ph + pad * 2;
-          for (var i = 0; i < pieceEls.length; i++) {
-            var c = i % 3, r = (i / 3) | 0;
-            var el = pieceEls[i];
-            el.style.left = (bx + c * pw - pad) + 'px';
-            el.style.top = (by + r * ph - pad) + 'px';
-            el.style.width = Wp + 'px';
-            el.style.height = Hp + 'px';
-            /* The piece's silhouette, applied to all three layers
-               (side / face / bevel): one clip per piece, generated
-               from the shared-edge table, so neighbours interlock
-               exactly and the assembled photo is seamless. */
-            var clip = pzClip(i, Wp, Hp, pw, ph, pad, tab);
-            if (pieceSides[i]) pieceSides[i].style.clipPath = clip;
-            if (pieceTops[i]) pieceTops[i].style.clipPath = clip;
-            if (pieceBevels[i]) pieceBevels[i].style.clipPath = clip;
-            /* Every layer carries the whole photo at the assembled
-               geometry, offset so this piece's window (core +
-               margin) shows its true part of the picture — tabs
-               included: a knob paints the neighbour-cell pixels it
-               physically covers, exactly as a real piece would. */
-            var imgs = el.querySelectorAll('img');
-            for (var im = 0; im < imgs.length; im++) {
-              imgs[im].style.width = iw + 'px';
-              imgs[im].style.height = ih + 'px';
-              imgs[im].style.left = (-c * pw + pad) + 'px';
-              imgs[im].style.top = (-r * ph + pad) + 'px';
-            }
-            /* The scattered centre is clamped to the stage (with a
-               small margin), so on any screen size every piece lies
-               visibly scattered — none can be thrown clean off the
-               edge by its random offset. */
-            var hcx = bx + c * pw + pw / 2, hcy = by + r * ph + ph / 2;
-            var scx = hcx + PZ[i].dxf * W, scy = hcy + PZ[i].dyf * H;
-            scx = Math.max(-pw * 0.02, Math.min(W + pw * 0.02, scx));
-            scy = Math.max(-ph * 0.02, Math.min(H + ph * 0.02, scy));
-            PZ[i].dx = scx - hcx;
-            PZ[i].dy = scy - hcy;
-          }
-          /* CACAT 2: track length measured ONCE in pixels at layout
-             (see the rooms script note) — never recomputed from the
-             live, toolbar-dependent innerHeight. */
-          flightTotalPx = flight.offsetHeight - H;
-        }
-        var flightTotalPx = 0, flightLatchP = 0, flightLatchY = 0;
         function measureFlight() {
-          if (!flight) return;
-          var total = flightTotalPx || (flight.offsetHeight - window.innerHeight);
-          var top = flight.getBoundingClientRect().top + window.scrollY;
-          var raw = total > 0 ? clamp01((window.scrollY - top) / total) : 0;
-          /* CACAT 2 latch (same rule as the rooms): once the puzzle
-             has fully assembled (p >= 0.90, every piece's flight
-             window is done) the progress cannot fall again unless
-             the visitor genuinely scrolls back up by more than 24px. */
+          var raw = clamp01(trackScrollPx() / segLens().reveal);
+          /* CACAT 2 latch (same rule as the rooms): once the gate
+             stands fully lit (p >= 0.88, the light's growth window
+             is done) the progress cannot fall again unless the
+             visitor genuinely scrolls back up by more than 24px. */
           var y = window.scrollY;
           if (raw >= flightLatchP) { flightLatchP = raw; flightLatchY = y; }
-          if (flightLatchP >= 0.90) {
+          if (flightLatchP >= 0.88) {
             if (y < flightLatchY - 24) { flightLatchP = 0; flightLatchY = 0; }
             else if (raw < flightLatchP) raw = flightLatchP;
           }
           flightTarget = raw;
         }
-        function applyPuzzle(p) {
-          for (var i = 0; i < pieceEls.length; i++) {
-            var d = PZ[i];
-            /* ONE piece at a time, in the shuffled order: this
-               piece's own short window inside the scroll — before
-               it, the piece lies scattered; inside it, the piece
-               alone flies; after it, the piece is locked home. */
-            var lp = clamp01((p - d.start) / d.dur);
-            /* easeOutCubic: the piece covers most of the distance
-               early, then settles the last stretch gently into its
-               cell — and lands at exactly identity, so the finished
-               photo has no residual offset, rotation, tilt or
-               scale, and its silhouette meets its neighbours
-               curve-for-curve. */
-            var e = 1 - Math.pow(1 - lp, 3);
-            var rem = 1 - e;
-            var el = pieceEls[i];
-            el.style.transform = 'translate(' + (d.dx * rem).toFixed(1) + 'px,' + (d.dy * rem).toFixed(1) + 'px)'
-              + ' rotate(' + (d.rot * rem).toFixed(2) + 'deg)'
-              + ' rotateX(' + (d.tiltX * rem).toFixed(2) + 'deg)'
-              + ' rotateY(' + (d.tiltY * rem).toFixed(2) + 'deg)'
-              + ' scale(' + (1 + (d.sc - 1) * rem).toFixed(4) + ')';
-            /* The piece in the air rides above the board; a landed
-               piece sinks back to the photo plane; a piece still
-               waiting its turn keeps its scattered stacking. */
-            el.style.zIndex = lp >= 1 ? 2 : (lp > 0 ? 30 : 4 + ((11 - d.rank) % 6));
-            /* The 3D body, all scaled by the flight that remains:
-               the slab's dark side slides back under the face, the
-               bevel light dies, and the clip-shaped shadow pulls
-               in and fades — at rem = 0 nothing of the model is
-               left, only the seamless photograph. */
-            if (pieceSides[i]) {
-              pieceSides[i].style.transform = 'translate(' + (6 * rem).toFixed(1) + 'px,' + (9 * rem).toFixed(1) + 'px)';
-              pieceSides[i].style.opacity = rem;
-            }
-            if (pieceBevels[i]) pieceBevels[i].style.opacity = rem * 0.95;
-            if (piece3ds[i]) {
-              piece3ds[i].style.filter = rem > 0.003
-                ? 'drop-shadow(' + (10 * rem).toFixed(1) + 'px ' + (20 * rem).toFixed(1) + 'px ' + (13 * rem).toFixed(1) + 'px rgba(1,2,8,' + (0.55 * rem).toFixed(3) + '))'
-                  + ' drop-shadow(0 ' + (3 * rem).toFixed(1) + 'px ' + (3 * rem).toFixed(1) + 'px rgba(1,2,8,' + (0.45 * rem).toFixed(3) + '))'
-                : 'none';
-            }
-          }
-          /* The floating words belong to the scattered scene: they
-             fade out across the last stretch of the assembly, so the
-             completed gate stands clean. */
-          if (wordsEl) wordsEl.style.opacity = 1 - clamp01((p - 0.5) / 0.35);
-          if (hint && hintText) {
-            hint.style.opacity = 1 - clamp01((p - 0.93) / 0.07);
-            var ht = p < 0.45 ? 'Gulir ke bawah — potongan gapura menyusun dirinya'
-              : (p < 0.92 ? 'Potongannya saling menemukan tempatnya…'
-              : 'Gapura utuh — pintunya tepat di depanmu');
-            if (hintText.textContent !== ht) hintText.textContent = ht;
+        function applyLampCover() {
+          if (blencong) blencong.style.setProperty('--dark', lampDarkBase.toFixed(3));
+          if (teksEl) teksEl.style.opacity = lampTeksBase.toFixed(3);
+          if (lewatiEl) {
+            lewatiEl.style.opacity = lampLewatiBase.toFixed(3);
+            /* Once the reveal is nearly done the button must not
+               sit clickable over the gate's own chrome. */
+            lewatiEl.style.pointerEvents = flightCurrent > 0.9 ? 'none' : 'auto';
           }
         }
+        function applyLamp(p) {
+          var ml = document.body.classList.contains('mode-malam');
+          var H = lampH || window.innerHeight, W = lampW || window.innerWidth;
+          var t = lampT || H * 0.84, gw = lampGW || Math.min(W * 0.94, H * 0.42);
+          /* Claude's gambar(), value for value: the lift is a
+             smoothstep over the lamp's own height (×1.02, so it
+             clears the top entirely); the radius grows from .72 of
+             the lamp's width toward 1.9× the stage diagonal with
+             p^1.7; the light's centre rides up with the lamp but
+             never above 42% of the stage; the dark sheet itself only
+             fades in the last quarter. By night the pool runs
+             tighter (0.85×) and the fade starts later. */
+          var naik = smooth(p) * t * 1.02;
+          if (gantungEl) gantungEl.style.transform = 'translate3d(-50%,' + (-naik).toFixed(1) + 'px,0)';
+          var jauh = Math.hypot(W, H) * 1.9;
+          var r0 = gw * 0.72;
+          var r = r0 + (jauh - r0) * Math.pow(p, 1.7);
+          if (ml) r *= 0.85;
+          var y = Math.max(H * 0.42, t * 0.6 - naik);
+          if (blencong) {
+            blencong.style.setProperty('--r', r.toFixed(1) + 'px');
+            blencong.style.setProperty('--y', y.toFixed(1) + 'px');
+          }
+          lampDarkBase = 1 - clamp01((p - (ml ? 0.82 : 0.75)) / (ml ? 0.18 : 0.25));
+          /* Claude's text fades early, gone by p = 0.2; the Lewati
+             button stays for the whole reveal and leaves with its
+             last stretch. */
+          lampTeksBase = 1 - Math.min(p / 0.2, 1);
+          lampLewatiBase = 1 - clamp01((p - 0.8) / 0.15);
+          applyLampCover();
+        }
+        /* Lewati: glide to the end of the reveal segment — the gate
+           stands fully lit, its doors still closed and its selector
+           live, exactly where a full reveal scroll would land.
+           Escape does the same, as in Claude's file. */
+        function lewatiIntro() {
+          if (!mgTrackEl) return;
+          var top = mgTrackEl.getBoundingClientRect().top + window.scrollY;
+          var dest = top + segLens().reveal + 2;
+          window.scrollTo({ top: dest, behavior: reduced ? 'auto' : 'smooth' });
+        }
+        if (lewatiEl) lewatiEl.addEventListener('click', lewatiIntro);
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && homeVisible() && flightCurrent >= 0 && flightCurrent < 0.98) lewatiIntro();
+        });
 
         /* ---------------- The one gapura + its sliding doors ---------------- */
         function svgURI(inner) {
-          return 'url("[ASSET:image/svg+xml,%3Csvg:stripped-for-reference] xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1000 1000\' preserveAspectRatio=\'none\'%3E'
+          return 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1000 1000\' preserveAspectRatio=\'none\'%3E'
             + inner + '%3C/svg%3E")';
         }
         function doorMaskURI(spring, side) {
@@ -2811,8 +3018,17 @@
           if (sel.key === 'utama') {
             return {
               ia: GAPURA.ia, door: GAPURA.door, spring: 0,
-              siang: '[ASSET:image/webp:stripped-for-reference]', malam: '[ASSET:image/webp:stripped-for-reference]',
-              intSiang: '[ASSET:image/webp:stripped-for-reference]', intMalam: '[ASSET:image/webp:stripped-for-reference]',
+              siang: '[ASSET:image/webp:93ead0225385:stripped-for-reference]', malam: '[ASSET:image/webp:688b5d942f93:stripped-for-reference]',
+              intSiang: '[ASSET:image/webp:6365667e0588:stripped-for-reference]', intMalam: '[ASSET:image/webp:b3deb93c0e96:stripped-for-reference]',
+              /* Srikandi as the overlay statue (Tuan, 6 Des 00:45):
+                 the old courtyard photo is deleted from this scene;
+                 behind her stands only the interior layer's own
+                 solid dark background (Tuan, 6 Des 01:03), and she
+                 herself is fitted whole into the box Tuan drew.
+                 SIANG SEAM FIX (6 Des 01:15): by day she wears the
+                 -fd deep-feather variant; by night the original -f
+                 asset, exactly as before. */
+              statueSiang: '[ASSET:image/webp:dd2de652b491:stripped-for-reference]', statueMalam: '[ASSET:image/webp:5925a54ff81a:stripped-for-reference]', origin: '50% 56%',
               gateName: 'Gapura Utama', doneText: 'Selamat datang di Citadel'
             };
           }
@@ -2820,12 +3036,16 @@
           var sec = document.getElementById(sel.roomId);
           var dimg = sec ? sec.querySelector('.door-img') : null;
           var iimg = sec ? sec.querySelector('.interior-img') : null;
+          var simg = sec ? sec.querySelector('.statue-img') : null;
           return {
             ia: d.ia, door: d.door, spring: d.spring,
             siang: dimg ? dimg.getAttribute('data-siang') : null,
             malam: dimg ? dimg.getAttribute('data-malam') : null,
             intSiang: iimg ? iimg.getAttribute('data-siang') : null,
             intMalam: iimg ? iimg.getAttribute('data-malam') : null,
+            statueSiang: simg ? simg.getAttribute('data-siang') : null,
+            statueMalam: simg ? simg.getAttribute('data-malam') : null,
+            origin: d.origin || '50% 56%',
             gateName: (d.gateName || '').replace('Gerbang', 'Pintu'),
             doneText: d.doneText || ''
           };
@@ -2841,10 +3061,11 @@
           mg = {
             track: mgTrack,
             stage: mgTrack.querySelector('.stage'),
-            veilTop: mgTrack.querySelector('.seam-veil-top'),
             wrap: mgTrack.querySelector('.wrap'),
             gateLayer: mgTrack.querySelector('.gate-layer'),
             interiorImg: mgTrack.querySelector('.mg-interior-img'),
+            statue: mgTrack.querySelector('.statue'),
+            statueImg: mgTrack.querySelector('.mg-statue-img'),
             interiorShade: mgTrack.querySelector('.interior-shade'),
             backing: mgTrack.querySelector('.door-backing'),
             backingImg: mgTrack.querySelector('.door-backing-img'),
@@ -2874,6 +3095,11 @@
             target: 0, current: -1
           };
           mg.interiorImg.style.transformOrigin = '50% 56%';
+          /* The statue layer is settled before any door is chosen:
+             hidden for Pintu Utama (Srikandi is baked into the
+             courtyard photo), shown and fitted for the rooms whose
+             dewi still rides this overlay. */
+          mgPlaceStatue();
         }
         var utamaFloatHTML = mg ? mg.floatText.innerHTML : '';
 
@@ -2970,6 +3196,7 @@
           var needY = 1.22 * (H / ih) / (G.bottom - G.top);
           mg.passMax = Math.min(5.2, Math.max(1.55, needX, needY));
           mg.imgMax = Math.max(0.85, Math.min(1.5, 3 / mg.passMax));
+          mgFitStatue();
           /* CACAT 2: pixel-cached track length, measured at layout. */
           mg.totalPx = mg.track.offsetHeight - H;
           mgSetWrap();
@@ -2978,16 +3205,13 @@
         }
         function mgSetWrap() {
           var s = mg.passScale || 1;
-          /* INTRO FIX (5 Dec 21:34): while the gate stage is still
-             sliding up over the puzzle stage (applyOverlap drives
-             mg.coverShift from the stage's screen position), the wrap
-             is counter-translated by exactly the stage's remaining
-             travel, so the gate photo stays pixel-locked to the
-             assembled puzzle's photo — the same photograph at the same
-             screen rows — for the whole hand-over. Without this the
-             two copies sat offset by the seam distance and the gate
-             visibly doubled (Tuan's video, ~detik 7-8). */
-          mg.wrap.style.transform = 'translate(' + (mg.tx || 0) + 'px,' + ((mg.ty || 0) + (mg.coverShift || 0)) + 'px) scale(' + s + ')';
+          /* No counter-translation any more (the 5 Dec 21:34
+             coverShift pixel-locked the gate stage's photo to the
+             intro stage's copy of it during the slide-over): there
+             is only ONE gate scene now, the lamp overlay sits inside
+             this stage, and the wrap is simply centred and scaled by
+             the camera pass. */
+          mg.wrap.style.transform = 'translate(' + (mg.tx || 0) + 'px,' + (mg.ty || 0) + 'px) scale(' + s + ')';
         }
 
         /* ---------------- Choosing a door ----------------
@@ -3008,6 +3232,69 @@
         var afterTitle = document.getElementById('afterTitle');
         var afterLine = document.getElementById('afterLine');
         function isMalam() { return document.body.classList.contains('mode-malam'); }
+        /* The chosen door's iconic statue, fitted exactly as the
+           room sections fit theirs (see fitStatue there): NOT
+           centred on the room's focal point at layer scale — that
+           placement ended the camera pass with only the statue's
+           legs in frame — but solved backward from the screen, so
+           when the pass completes the marble dewi stands WHOLE on
+           her golden fountain, crown to fountain base, inside the
+           same on-screen frame in every door, in both modes (the
+           same marble in both lights — only the feather bake
+           differs: -fd by day, -f by night). The fit depends only
+           on the gate
+           scene's layout, never on which door is chosen — all eight
+           statue photos share one aspect and framing — so a door
+           slide only swaps the photo. */
+        function mgFitStatue() {
+          if (!mg || !mg.statue || !mg.statueImg || !mg.iw) return;
+          var img = mg.statueImg;
+          var W = mg.stage.clientWidth, H = mg.stage.clientHeight;
+          if (!W || !H) return;
+          var P = mg.passMax || 2, I = mg.imgMax || 1.3;
+          var G = GAPURA.door;
+          var owX = ((G.lx0 + G.rx1) / 2) * mg.iw, owY = ((G.top + G.bottom) / 2) * mg.ih;
+          /* Same final size as the room sections — GARIS HIJAU
+             (Tuan, 6 Des 01:03): the dewi photo FILLs the box he
+             drew on his screenshot: top just below the header
+             buttons (15% of H), bottom at ≈ 75% of the page height
+             (his "65%" was measured on a screenshot that includes
+             the app chrome), side margins ≈ 13% — the width follows
+             from the photo's aspect at that height, with an 80%-of-W
+             guard. Around her, the interior layer's own solid dark
+             background replaces the old blurred photo backdrop. */
+          var ar = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1184 / 2096;
+          var tH = Math.min(0.60 * H, 0.80 * W / ar), tCx = W / 2, tCy = 0.45 * H;
+          var h = tH / (P * I);
+          var w = h * ar;
+          var cx = owX + (tCx - (mg.tx || 0) - owX) / P;
+          var cy = owY + (tCy - (mg.ty || 0) - owY) / P;
+          img.style.width = w + 'px';
+          img.style.height = h + 'px';
+          img.style.left = cx + 'px';
+          img.style.top = cy + 'px';
+          mg.statue.style.transformOrigin = cx + 'px ' + cy + 'px';
+        }
+        function mgPlaceStatue() {
+          if (!mg || !mg.statue || !mg.statueImg) return;
+          if (cur.statueSiang) {
+            mg.statue.style.display = '';
+            /* Keep the shared mode swap's data attributes in step
+               with the chosen door, and land on the variant for the
+               mode in force: -fd deep feather by day, the original
+               -f asset by night (SIANG SEAM FIX, 6 Des 01:15). */
+            mg.statueImg.setAttribute('data-siang', cur.statueSiang);
+            mg.statueImg.setAttribute('data-malam', cur.statueMalam || cur.statueSiang);
+            mg.statueImg.src = isMalam() ? (cur.statueMalam || cur.statueSiang) : cur.statueSiang;
+            mgFitStatue();
+          } else {
+            /* This door's dewi is baked into its interior photo
+               (Pintu Utama's Srikandi, Grand Hall's Kunti): the
+               overlay layer must vanish entirely, or the old
+               sticker photo would float over the unified scene. */
+            mg.statue.style.display = 'none';
+          }
+        }
         /* Everything that changes with the selection EXCEPT the leaf
            photos: the interior behind the doors, the floating text
            inside, the names, and the hall beyond the gate. */
@@ -3017,6 +3304,7 @@
           mg.interiorImg.setAttribute('data-siang', cur.intSiang);
           mg.interiorImg.setAttribute('data-malam', cur.intMalam);
           if (intSrc) mg.interiorImg.src = intSrc;
+          mgPlaceStatue();
           if (mg.backingImg) {
             mg.backingImg.setAttribute('data-siang', cur.siang);
             mg.backingImg.setAttribute('data-malam', cur.malam);
@@ -3051,6 +3339,16 @@
                 + 'daun pintunya — atau pindah ruangan lewat menu di atas.';
             }
           }
+          /* The manifesto float belongs to Pintu Utama alone: its
+             layer and its extra track length exist only while that
+             door is chosen. The selection only ever changes while
+             the gate stands closed, far above the manifesto
+             segment, so re-measuring the track here cannot disturb
+             the visitor's place in it. */
+          var isUtama = sel.key === 'utama';
+          mgTrack.classList.toggle('with-mf', isUtama);
+          if (mfLayer) mfLayer.style.display = isUtama ? '' : 'none';
+          refreshHome();
         }
         function applySelection() {
           cur = doorData(SEL[selIndex]);
@@ -3171,13 +3469,10 @@
             if (Math.abs(dx) > 52 && Math.abs(dy) < 64) selectDoor(selIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
           }, { passive: true });
         }
-        var backBtn = document.getElementById('backToGapura');
-        if (backBtn && mgTrack) {
-          backBtn.addEventListener('click', function () {
-            var top = mgTrack.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top: top + 2, behavior: reduced ? 'auto' : 'smooth' });
-          });
-        }
+        /* The duplicate back button below the gate (#backToGapura)
+           and its listener are DELETED (Tuan, 6 Dec 02:23): the
+           only back button is #mfBack inside the gate, wired in the
+           manifesto section below. */
 
         /* ---------------- The gapura's opening timeline ----------------
            The rooms' shape, retimed for the home track: a short
@@ -3192,9 +3487,11 @@
            finished; on Tuan's phone a whole 14s scroll video ended
            with the hint already reading "pintu membuka perlahan"
            while the leaves had turned barely 8°. The dwell is now
-           0.06 and the swing window 0.24 of a 370vh track, so the
-           doors are visibly moving within ~16vh of the gate's
-           arrival and stand fully open ~65vh later. */
+           0.06 and the swing window 0.24 of the gate segment (the
+           270vh of scroll after the lamp reveal — p here is the
+           remapped gate progress, see mgMeasure), so the doors are
+           visibly moving within ~16vh of the reveal's end and stand
+           fully open ~65vh later. */
         function mgApply(p) {
           var t = clamp01((p - 0.06) / 0.24), e = smooth(t);
           var ang = e * 74;
@@ -3211,7 +3508,13 @@
           mg.faceL.style.opacity = doorOp; mg.faceR.style.opacity = doorOp;
           mg.edgeL.style.opacity = doorOp; mg.edgeR.style.opacity = doorOp;
           mg.gateLayer.style.opacity = 1 - smooth(clamp01((pass - 0.60) / 0.32));
-          mg.interiorImg.style.transform = 'scale(' + (1.02 + ((mg.imgMax || 1.3) - 1.02) * pass) + ')';
+          var mgIScale = 'scale(' + (1.02 + ((mg.imgMax || 1.3) - 1.02) * pass) + ')';
+          mg.interiorImg.style.transform = mgIScale;
+          /* The statue rides the interior's own push-in (same rule
+             as the room sections); its size and centre were solved
+             by mgFitStatue so this shared zoom lands the whole
+             figure inside the screen when the pass completes. */
+          if (mg.statue) mg.statue.style.transform = mgIScale;
           mg.interiorShade.style.opacity = (1 - e) * 0.55;
           mg.doorShadow.style.opacity = e * 0.85;
           mg.glow.style.opacity = e * 0.55;
@@ -3237,12 +3540,11 @@
             if (mg.hintText.textContent !== ht2) mg.hintText.textContent = ht2;
           }
           /* The bare arrows and the floating door name belong to the
-             closed gate: both fade out as the opening begins. (They
-             deliberately do NOT take part in the hand-over fade in
-             applyOverlap: the label's "double shadow" in Tuan's
-             video was the two offset door photos behind it, and the
-             pixel-lock in mgSetWrap removes those — the label itself
-             stays at full strength and the arrows stay operable.) */
+             closed gate: both fade out as the opening begins. They
+             were in the stage from the first frame — under the
+             lamp's darkness during the reveal, lit with the gate as
+             the light grows — so they never "arrive" or pop in;
+             this fade is the only opacity they ever take. */
           var ctlOp = 1 - clamp01(p / 0.07);
           if (mg.arrows) {
             mg.arrows.style.opacity = ctlOp;
@@ -3254,9 +3556,13 @@
         }
         function mgMeasure() {
           if (!mg) return;
-          var total = mg.totalPx || (mg.track.offsetHeight - window.innerHeight);
-          var top = mg.track.getBoundingClientRect().top + window.scrollY;
-          var raw = total > 0 ? clamp01((window.scrollY - top) / total) : 0;
+          /* The gate journey reads its own segment of the ONE
+             track: unified progress minus the lamp reveal's share,
+             rescaled to 0..1 — so mgApply's timeline (dwell, swing
+             by 0.30, pass, inside) is byte-for-byte the one the
+             separate maingate track used to feed it. */
+          var seg = segLens();
+          var raw = clamp01((trackScrollPx() - seg.reveal) / seg.gate);
           /* CACAT 2 latch, identical to the rooms': once the door
              SWING is complete (p >= 0.30, leaves fully open — the
              camera pass continues to p = 0.56 but the leaves no
@@ -3273,6 +3579,84 @@
           mg.target = raw;
         }
 
+        /* ---------------- Manifesto float (Pintu Utama) ----------------
+           The track's third segment. The gate progress is latched
+           at 1 for the whole segment, so the wrap, the camera and
+           the statue keep their final transforms — THE STATUE IS
+           LOCKED — and only the writing moves: the column of
+           manifesto blocks rises from below the stage toward
+           Srikandi, and the writing dissolves LINE BY LINE as it
+           reaches her feet (Tuan, 6 Dec 02:24 — per baris, bukan
+           per kalimat/blok). In the fitted photo her feet stand on
+           the fountain pedestal at 0.68 of the photo's height; the
+           photo itself lands with its top at 0.15 of the stage and
+           its height at 0.60 of it (see mgFitStatue), so the feet
+           line on screen is 0.15 + 0.68 × 0.60 ≈ 0.56 of the stage
+           height. The dissolve itself is the fixed mask on
+           .mf-layer keyed to that same 0.56 line: each line fades
+           inside the band just below the line and is completely
+           gone at the line — text never climbs the figure above
+           it. The welcome card and the gate chrome
+           fade out as the float begins; after the last block has
+           dissolved, the back button fades in and stays. */
+        var mfLayer = document.getElementById('mfLayer');
+        var mfCol = document.getElementById('mfCol');
+        var mfBack = document.getElementById('mfBack');
+        var mfBlocks = mfCol ? mfCol.querySelectorAll('.mf-block') : [];
+        var mfTarget = 0, mfCurrent = -1;
+        var mfColH = 0, mfOffs = [];
+        function layoutManifesto() {
+          if (!mfCol) return;
+          mfColH = mfCol.offsetHeight;
+          mfOffs = [];
+          for (var i = 0; i < mfBlocks.length; i++) {
+            mfOffs.push({ top: mfBlocks[i].offsetTop, h: mfBlocks[i].offsetHeight });
+          }
+        }
+        function measureManifesto() {
+          var seg = segLens();
+          mfTarget = seg.mf > 0 ? clamp01((trackScrollPx() - seg.reveal - seg.gate) / seg.mf) : 0;
+        }
+        function applyManifesto(q) {
+          if (!mfCol) return;
+          var H = lampH || window.innerHeight;
+          var feetY = H * 0.56;
+          var ct = clamp01(q / 0.92);
+          var start = H * 1.02, end = feetY - mfColH - 12;
+          var colTop = start + (end - start) * ct;
+          mfCol.style.transform = 'translate(-50%,' + colTop.toFixed(1) + 'px)';
+          /* PER-LINE DISSOLVE (Tuan, 6 Dec 02:24): there is NO
+             per-block opacity here any more. The old loop faded a
+             whole block at once as its top edge crossed the feet
+             line — Tuan wants each LINE to disappear on its own.
+             That is done by the fixed mask on .mf-layer (see the
+             CSS): every block rides at full opacity, and the mask
+             dissolves the column line by line in the band just
+             below her feet, fully gone at the line itself. */
+          /* The welcome card and the chrome belong to the gate
+             phase: they fade away as the float begins (and return
+             if the visitor scrolls back before the gate closes —
+             mgApply owns them again below its end). */
+          if (mg && mg.current > 0.99) {
+            var fade = (1 - clamp01(q / 0.05)).toFixed(3);
+            mg.floatText.style.opacity = fade;
+            if (mg.chrome) mg.chrome.style.opacity = fade;
+          }
+          if (mfBack) {
+            var bo = clamp01((q - 0.93) / 0.05);
+            mfBack.style.opacity = bo.toFixed(3);
+            mfBack.style.pointerEvents = bo > 0.5 ? 'auto' : 'none';
+          }
+        }
+        if (mfBack && mgTrack) {
+          mfBack.addEventListener('click', function () {
+            /* Back to the gate as it stands when chosen: fully
+               lit, doors closed, selector live. */
+            var top = mgTrack.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: top + segLens().reveal + 2, behavior: reduced ? 'auto' : 'smooth' });
+          });
+        }
+
         /* The gapura's door edges are textured from its leaves' photo —
            re-slice them after the day / night swap lands, like the
            rooms do. */
@@ -3280,77 +3664,51 @@
         if (modeToggle && mg) {
           modeToggle.addEventListener('click', function () {
             setTimeout(function () { mgSyncEdges(); }, 280);
+            /* The intro's light is mode-dependent (tighter pool,
+               later dark fade by night): re-apply the current
+               progress at once so a mid-intro toggle follows. */
+            applyLamp(flightCurrent >= 0 ? flightCurrent : flightTarget);
           });
         }
 
-        /* CACAT 1 + INTRO FIX (5 Dec 21:34) — the intro → gapura
-           hand-over (the intro was the cloud descent then; since
-           5 Dec 22:05 it is the assembled puzzle — same geometry).
-           The old fade-only repair never fixed the actual
-           geometry: the gate stage slides up over the pinned intro
-           stage, but its wrap was laid out relative to the STAGE, so at
-           the seam the stage's photo row 0 sat directly under the
-           intro's photo row (seam distance) — the same gate twice,
-           offset, with a hard line between them (Tuan's video,
-           ~detik 7-8, and reproduced frame-for-frame in the audit
-           probe). Now the cover progress drives three things:
-           1 · mg.coverShift counter-translates the wrap by the
-             stage's remaining travel (see mgSetWrap), pixel-locking
-             the stage's photo to the intro's — the photograph does
-             not move at all during the hand-over; only the stage's
-             clip window travels across it.
-           2 · The chrome fades IN with the cover instead of popping
-             in at full opacity the moment the stage enters. (The
-             door label and the arrows keep their own opacity from
-             mgApply: with the photos pixel-locked there is no seam
-             left for them to ghost over.)
-           3 · Once the stage covers more than half the screen the
-             assembled puzzle board fades OUT (its pixels are identical
-             to the stage's, so the fade is invisible), and the top
-             seam veil — a 20vh dark gradient that used to stay at
-             the top of the stuck stage, dimming the towers for the
-             whole gate sequence — fades out with the cover too. */
-        function applyOverlap() {
-          if (!mg || !mg.stage) return;
-          var H = window.innerHeight || 1;
-          var top = mg.stage.getBoundingClientRect().top;
-          var cover = clamp01(1 - Math.max(0, top) / H);
-          var shift = -Math.max(0, top);
-          if (shift !== (mg.coverShift || 0)) { mg.coverShift = shift; mgSetWrap(); }
-          if (board) board.style.opacity = 1 - smooth(clamp01((cover - 0.55) / 0.45));
-          if (mg.chrome) mg.chrome.style.opacity = smooth(clamp01((cover - 0.30) / 0.55));
-          /* The veil's fade must finish EARLY (gone by cover 0.45):
-             with the photos pixel-locked there is no seam left to
-             mask, and a veil still near full strength at mid-cover
-             paints its own dark band + hard line across the gate —
-             the exact artefact it was built to hide (seen in the
-             probe's mid-cover frame before this retime). */
-          if (mg.veilTop) mg.veilTop.style.opacity = 0.85 * (1 - smooth(clamp01((cover - 0.10) / 0.35)));
-        }
+        /* There is NO intro → gapura hand-over left to manage
+           (removed 5 Dec 23:31 with the flight stage): the lamp
+           overlay is a child of this stage, the gate beneath it is
+           the only gate scene on the page, and the reveal segment
+           and the opening segment are two readings of the same
+           scroll — so there is no cover progress, no pixel-lock
+           counter-translation, no chrome fade-in and no seam veil.
+           The chrome, the door label and the arrows are simply
+           under the darkness from the first frame and are revealed
+           by the light itself. */
 
         /* ---------------- Shared loop ---------------- */
         function refreshHome() {
-          layoutPuzzle();
+          layoutLamp();
           mgLayout();
+          layoutManifesto();
           measureFlight();
           mgMeasure();
+          measureManifesto();
           if (mg && mg.current >= 0) mgApply(mg.current);
-          applyOverlap();
+          if (mfCurrent >= 0) applyManifesto(mfCurrent);
         }
         if (reduced) {
-          /* No puzzle flight, no glide: the gapura photo stands
-             assembled at its full gate geometry from the start, the
+          /* No blencong reveal, no glide: the gate stands fully
+             lit from the start with the lamp already lifted away, the
              gapura follows the scroll directly, doors swap instantly. */
-          layoutPuzzle();
-          applyPuzzle(1);
+          layoutLamp();
+          applyLamp(1);
           if (mg) {
             mgLayout();
+            layoutManifesto();
             var onScrollReduced = function () {
               if (!homeVisible()) return;
               mgMeasure(); mgApply(mg.target);
+              measureManifesto(); applyManifesto(mfTarget);
             };
             window.addEventListener('scroll', onScrollReduced, { passive: true });
-            window.addEventListener('resize', function () { layoutPuzzle(); applyPuzzle(1); mgLayout(); onScrollReduced(); });
+            window.addEventListener('resize', function () { layoutLamp(); applyLamp(1); mgLayout(); layoutManifesto(); onScrollReduced(); });
             onScrollReduced();
           }
           return;
@@ -3363,26 +3721,40 @@
                home was display:none at first layout — lay the gapura
                out now that it can be measured. */
             if (mg && !mg.iw) mgLayout();
+            if (!lampH) layoutLamp();
             /* CACAT 2: faster lerp (0.4 / 0.5, wider snap) — the
                gates settle almost as soon as the scroll stops
                instead of trailing behind it. */
             var nf = flightCurrent + (flightTarget - flightCurrent) * 0.4;
             if (Math.abs(flightTarget - nf) < 0.0012) nf = flightTarget;
-            if (nf !== flightCurrent) { flightCurrent = nf; applyPuzzle(nf); }
+            if (nf !== flightCurrent) { flightCurrent = nf; applyLamp(nf); }
             if (nf !== flightTarget) moving = true;
+            var mgWrote = false;
             if (mg) {
               var nm = mg.current + (mg.target - mg.current) * 0.5;
               if (Math.abs(mg.target - nm) < 0.0012) nm = mg.target;
-              if (nm !== mg.current) { mg.current = nm; mgApply(nm); }
+              if (nm !== mg.current) { mg.current = nm; mgApply(nm); mgWrote = true; }
               if (nm !== mg.target) moving = true;
             }
-            applyOverlap();
+            /* The manifesto float rides the same loop, after
+               mgApply, so its fade of the welcome card wins the
+               frames where both move — and it is re-applied on any
+               later frame where mgApply writes again after the
+               float has settled (the gate's lerp can outlast the
+               float's, and its final write would otherwise
+               resurrect the welcome card over the manifesto). */
+            if (!mfColH) layoutManifesto();
+            var nq = mfCurrent + (mfTarget - mfCurrent) * 0.5;
+            if (Math.abs(mfTarget - nq) < 0.0012) nq = mfTarget;
+            if (nq !== mfCurrent) { mfCurrent = nq; applyManifesto(nq); }
+            else if (mgWrote && mfCurrent > 0) applyManifesto(mfCurrent);
+            if (nq !== mfTarget) moving = true;
           }
           rafId = moving ? requestAnimationFrame(loop) : null;
         }
         function kick() { if (rafId === null) rafId = requestAnimationFrame(loop); }
         window.addEventListener('scroll', function () {
-          measureFlight(); mgMeasure(); kick();
+          measureFlight(); mgMeasure(); measureManifesto(); kick();
         }, { passive: true });
         /* CACAT 2: height-only resizes (phone toolbar show/hide)
            must NOT re-measure the vh-based track lengths — keep the
@@ -3391,7 +3763,7 @@
         var lastVW = window.innerWidth, lastVH = window.innerHeight;
         window.addEventListener('resize', function () {
           var real = window.innerWidth !== lastVW || Math.abs(window.innerHeight - lastVH) > 200;
-          if (!real) { measureFlight(); mgMeasure(); kick(); return; }
+          if (!real) { measureFlight(); mgMeasure(); measureManifesto(); kick(); return; }
           lastVW = window.innerWidth; lastVH = window.innerHeight;
           refreshHome();
         });
@@ -3401,8 +3773,9 @@
           lastVW = window.innerWidth; lastVH = window.innerHeight;
         });
         refreshHome();
-        if (flightCurrent < 0) { flightCurrent = flightTarget; applyPuzzle(flightCurrent); }
+        if (flightCurrent < 0) { flightCurrent = flightTarget; applyLamp(flightCurrent); }
         if (mg && mg.current < 0) { mg.current = mg.target; mgApply(mg.current); }
+        if (mfCurrent < 0) { mfCurrent = mfTarget; applyManifesto(mfCurrent); }
         kick();
       })();
     </script>
